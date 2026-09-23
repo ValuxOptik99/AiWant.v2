@@ -16,6 +16,7 @@ import {
   Loader2, Upload, X,
 } from "lucide-react";
 import NextImage from "next/image";
+import { LIGHT_INPUT_CLASS, LIGHT_INPUT_STYLE } from "@/components/dashboard/form-styles";
 
 // ─── Zod Schema ───────────────────────────────────────────────────────────────
 
@@ -47,7 +48,7 @@ function toSlug(str: string): string {
   return str
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9\s-]/g, "")
     .trim()
     .replace(/\s+/g, "-")
@@ -75,10 +76,10 @@ function ToolbarButton({
       onMouseDown={(e) => { e.preventDefault(); onClick(); }}
       disabled={disabled}
       title={title}
-      className="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all"
+      className="w-8 h-8 rounded-lg flex items-center justify-center text-xs transition-all hover:bg-[var(--color-surface-warm)]"
       style={{
         background: active ? "rgba(212,168,67,0.15)" : "transparent",
-        color: active ? "#D4A843" : "rgba(255,255,255,0.6)",
+        color: active ? "var(--color-gold)" : "var(--color-text-secondary)",
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.4 : 1,
       }}
@@ -201,20 +202,15 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
   const descLength = watch("description")?.length ?? 0;
 
   // ── Shared field styles ────────────────────────────────────────────────────
-  const fieldStyle = {
-    background: "rgba(255,255,255,0.04)",
-    border: "1px solid rgba(255,255,255,0.1)",
-    color: "white",
-    outline: "none",
-  };
-  const fieldClass = "w-full px-4 py-3 rounded-xl text-sm transition-colors placeholder:opacity-30 focus:ring-1 focus:ring-[#D4A843]";
-  const labelClass = "block text-xs font-semibold uppercase tracking-wider mb-2 text-[#8A9BB5]";
-  const errorClass = "mt-1 text-xs text-red-400";
+  const fieldStyle = LIGHT_INPUT_STYLE;
+  const fieldClass = LIGHT_INPUT_CLASS;
+  const labelClass = "block text-xs font-semibold uppercase tracking-wider mb-2";
+  const errorClass = "mt-1 text-xs";
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       {serverError && (
-        <div className="p-4 rounded-xl text-sm text-red-400" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)" }}>
+        <div className="p-4 rounded-xl text-sm" style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", color: "#DC2626" }}>
           {serverError}
         </div>
       )}
@@ -222,12 +218,12 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
       {/* ── Row: Title + Slug ────────────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className={labelClass}>Titlu *</label>
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Titlu *</label>
           <input {...register("title")} placeholder="Titlul articolului" className={fieldClass} style={fieldStyle} />
-          {errors.title && <p className={errorClass}>{errors.title.message}</p>}
+          {errors.title && <p className={errorClass} style={{ color: "#DC2626" }}>{errors.title.message}</p>}
         </div>
         <div>
-          <label className={labelClass}>Slug *</label>
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Slug *</label>
           <input
             {...register("slug")}
             placeholder="url-articol"
@@ -238,32 +234,32 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
               setValue("slug", e.target.value, { shouldValidate: true });
             }}
           />
-          {errors.slug && <p className={errorClass}>{errors.slug.message}</p>}
+          {errors.slug && <p className={errorClass} style={{ color: "#DC2626" }}>{errors.slug.message}</p>}
         </div>
       </div>
 
       {/* ── Row: Category + Published ────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
         <div>
-          <label className={labelClass}>Categorie *</label>
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Categorie *</label>
           <select {...register("category")} className={fieldClass} style={{ ...fieldStyle, cursor: "pointer" }}>
             <option value="">Selectează categoria</option>
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
           </select>
-          {errors.category && <p className={errorClass}>{errors.category.message}</p>}
+          {errors.category && <p className={errorClass} style={{ color: "#DC2626" }}>{errors.category.message}</p>}
         </div>
         <div>
-          <label className={labelClass}>Stare</label>
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Stare</label>
           <button
             type="button"
             onClick={() => setValue("published", !isPublished, { shouldValidate: true })}
             className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-medium transition-all"
             style={{
-              background: isPublished ? "rgba(16,185,129,0.1)" : "rgba(255,255,255,0.04)",
-              border: `1px solid ${isPublished ? "rgba(16,185,129,0.3)" : "rgba(255,255,255,0.1)"}`,
-              color: isPublished ? "#10B981" : "rgba(255,255,255,0.5)",
+              background: isPublished ? "rgba(16,185,129,0.1)" : "var(--color-surface-warm)",
+              border: `1px solid ${isPublished ? "rgba(16,185,129,0.3)" : "var(--color-border)"}`,
+              color: isPublished ? "#10B981" : "var(--color-text-secondary)",
             }}
           >
             {isPublished ? <Eye size={16} /> : <EyeOff size={16} />}
@@ -274,33 +270,33 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
 
       {/* ── Excerpt ──────────────────────────────────────────────────────── */}
       <div>
-        <label className={labelClass}>
+        <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>
           Rezumat (preview card) *
-          <span className="ml-2 normal-case font-normal" style={{ color: excerptLength > 280 ? "#EF4444" : "#8A9BB5" }}>
+          <span className="ml-2 normal-case font-normal" style={{ color: excerptLength > 280 ? "#EF4444" : "var(--color-text-secondary)" }}>
             {excerptLength}/300
           </span>
         </label>
         <textarea {...register("excerpt")} rows={3} placeholder="Scurt rezumat afișat pe card-urile din lista de blog..." className={fieldClass} style={fieldStyle} />
-        {errors.excerpt && <p className={errorClass}>{errors.excerpt.message}</p>}
+        {errors.excerpt && <p className={errorClass} style={{ color: "#DC2626" }}>{errors.excerpt.message}</p>}
       </div>
 
       {/* ── SEO Description ───────────────────────────────────────────────── */}
       <div>
-        <label className={labelClass}>
+        <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>
           Meta Description (SEO) *
-          <span className="ml-2 normal-case font-normal" style={{ color: descLength > 155 ? "#EF4444" : "#8A9BB5" }}>
+          <span className="ml-2 normal-case font-normal" style={{ color: descLength > 155 ? "#EF4444" : "var(--color-text-secondary)" }}>
             {descLength}/160
           </span>
         </label>
         <textarea {...register("description")} rows={2} placeholder="Descriere pentru Google (50-160 caractere)..." className={fieldClass} style={fieldStyle} />
-        {errors.description && <p className={errorClass}>{errors.description.message}</p>}
+        {errors.description && <p className={errorClass} style={{ color: "#DC2626" }}>{errors.description.message}</p>}
       </div>
 
       {/* ── Cover Image ───────────────────────────────────────────────────── */}
       <div>
-        <label className={labelClass}>Imagine copertă</label>
+        <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Imagine copertă</label>
         {imageUrl ? (
-          <div className="relative rounded-xl overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.1)" }}>
+          <div className="relative rounded-xl overflow-hidden" style={{ border: "1px solid var(--color-border-warm)" }}>
             <div className="relative w-full" style={{ aspectRatio: "16/9" }}>
               <NextImage src={imageUrl} alt="Cover" fill className="object-cover" />
             </div>
@@ -318,18 +314,16 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={imageUploading}
-            className="w-full flex flex-col items-center justify-center gap-3 py-10 rounded-xl transition-all text-sm"
+            className="w-full flex flex-col items-center justify-center gap-3 py-10 rounded-xl transition-all text-sm hover:border-[var(--color-gold)]"
             style={{
-              border: "2px dashed rgba(255,255,255,0.1)",
-              color: "rgba(255,255,255,0.4)",
-              background: "rgba(255,255,255,0.02)",
+              border: "2px dashed var(--color-border)",
+              color: "var(--color-text-secondary)",
+              background: "var(--color-surface-warm)",
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(212,168,67,0.4)"; e.currentTarget.style.color = "#D4A843"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.color = "rgba(255,255,255,0.4)"; }}
           >
             {imageUploading ? <Loader2 size={20} className="animate-spin" /> : <Upload size={20} />}
             {imageUploading ? "Se încarcă..." : "Încarcă imaginea copertă (max 5MB)"}
-            <span className="text-xs opacity-60">JPG, PNG, WebP</span>
+            <span className="text-xs opacity-70">JPG, PNG, WebP</span>
           </button>
         )}
         <input
@@ -347,15 +341,15 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
       {/* ── Rich Text Editor ──────────────────────────────────────────────── */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <label className={labelClass} style={{ marginBottom: 0 }}>Conținut *</label>
+          <label className={labelClass} style={{ marginBottom: 0, color: "var(--color-text-secondary)" }}>Conținut *</label>
           <button
             type="button"
             onClick={() => setPreview(!preview)}
             className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-all"
             style={{
-              background: preview ? "rgba(212,168,67,0.1)" : "rgba(255,255,255,0.04)",
-              color: preview ? "#D4A843" : "rgba(255,255,255,0.5)",
-              border: "1px solid rgba(255,255,255,0.08)",
+              background: preview ? "rgba(212,168,67,0.1)" : "var(--color-surface-warm)",
+              color: preview ? "var(--color-gold)" : "var(--color-text-secondary)",
+              border: "1px solid var(--color-border)",
             }}
           >
             {preview ? <EyeOff size={12} /> : <Eye size={12} />}
@@ -366,19 +360,19 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
         {preview ? (
           <div
             className="rounded-xl p-5 min-h-[300px] prose-blog text-sm leading-relaxed overflow-auto"
-            style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.8)" }}
+            style={{ background: "var(--color-surface-warm)", border: "1px solid var(--color-border)", color: "var(--color-text-primary)" }}
             dangerouslySetInnerHTML={{ __html: getValues("content") }}
           />
         ) : (
           <div
             className="rounded-xl overflow-hidden"
-            style={{ border: errors.content ? "1px solid rgba(239,68,68,0.5)" : "1px solid rgba(255,255,255,0.1)" }}
+            style={{ border: errors.content ? "1px solid rgba(239,68,68,0.5)" : "1px solid var(--color-border)" }}
           >
             {/* Toolbar */}
             {editor && (
               <div
                 className="flex flex-wrap items-center gap-0.5 px-3 py-2 border-b"
-                style={{ background: "rgba(0,0,0,0.25)", borderColor: "rgba(255,255,255,0.08)" }}
+                style={{ background: "var(--color-surface-warm)", borderColor: "var(--color-border)" }}
               >
                 <ToolbarButton title="Bold" onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive("bold")}>
                   <Bold size={14} />
@@ -386,14 +380,14 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
                 <ToolbarButton title="Italic" onClick={() => editor.chain().focus().toggleItalic().run()} active={editor.isActive("italic")}>
                   <Italic size={14} />
                 </ToolbarButton>
-                <div className="w-px h-5 mx-1" style={{ background: "rgba(255,255,255,0.1)" }} />
+                <div className="w-px h-5 mx-1" style={{ background: "var(--color-border)" }} />
                 <ToolbarButton title="Heading 2" onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} active={editor.isActive("heading", { level: 2 })}>
                   <Heading2 size={14} />
                 </ToolbarButton>
                 <ToolbarButton title="Heading 3" onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()} active={editor.isActive("heading", { level: 3 })}>
                   <Heading3 size={14} />
                 </ToolbarButton>
-                <div className="w-px h-5 mx-1" style={{ background: "rgba(255,255,255,0.1)" }} />
+                <div className="w-px h-5 mx-1" style={{ background: "var(--color-border)" }} />
                 <ToolbarButton title="Bullet list" onClick={() => editor.chain().focus().toggleBulletList().run()} active={editor.isActive("bulletList")}>
                   <List size={14} />
                 </ToolbarButton>
@@ -403,7 +397,7 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
                 <ToolbarButton title="Blockquote" onClick={() => editor.chain().focus().toggleBlockquote().run()} active={editor.isActive("blockquote")}>
                   <Quote size={14} />
                 </ToolbarButton>
-                <div className="w-px h-5 mx-1" style={{ background: "rgba(255,255,255,0.1)" }} />
+                <div className="w-px h-5 mx-1" style={{ background: "var(--color-border)" }} />
                 <ToolbarButton
                   title="Link"
                   onClick={() => {
@@ -423,7 +417,7 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
                 >
                   <ImageIcon size={14} />
                 </ToolbarButton>
-                <div className="w-px h-5 mx-1 ml-auto" style={{ background: "rgba(255,255,255,0.1)" }} />
+                <div className="w-px h-5 mx-1 ml-auto" style={{ background: "var(--color-border)" }} />
                 <ToolbarButton title="Undo" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()}>
                   <Undo size={14} />
                 </ToolbarButton>
@@ -437,20 +431,20 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
             <EditorContent
               editor={editor}
               className="tiptap-content"
-              style={{ background: "rgba(255,255,255,0.03)" }}
+              style={{ background: "#fff" }}
             />
           </div>
         )}
-        {errors.content && <p className={errorClass}>{errors.content.message}</p>}
+        {errors.content && <p className={errorClass} style={{ color: "#DC2626" }}>{errors.content.message}</p>}
       </div>
 
       {/* ── Actions ───────────────────────────────────────────────────────── */}
-      <div className="flex items-center justify-between pt-2 border-t" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+      <div className="flex items-center justify-between pt-2 border-t" style={{ borderColor: "var(--color-border)" }}>
         <button
           type="button"
           onClick={() => router.back()}
           className="px-5 py-2.5 rounded-xl text-sm font-medium transition-all"
-          style={{ color: "rgba(255,255,255,0.5)", border: "1px solid rgba(255,255,255,0.1)" }}
+          style={{ color: "var(--color-text-secondary)", border: "1px solid var(--color-border)" }}
         >
           Anulează
         </button>
@@ -458,7 +452,7 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
           type="submit"
           disabled={saving}
           className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all hover:opacity-90 disabled:opacity-60"
-          style={{ background: "#D4A843", color: "#0E1D33" }}
+          style={{ background: "var(--color-gold)", color: "#0E1D33" }}
         >
           {saving && <Loader2 size={15} className="animate-spin" />}
           {saving ? "Se salvează..." : mode === "create" ? "Publică articolul" : "Salvează modificările"}
@@ -471,34 +465,34 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
           min-height: 300px;
           padding: 1.25rem;
           outline: none;
-          color: rgba(255,255,255,0.85);
+          color: var(--color-text-primary);
           font-size: 0.9rem;
           line-height: 1.7;
         }
         .tiptap-content .ProseMirror p.is-editor-empty:first-child::before {
           content: attr(data-placeholder);
           float: left;
-          color: rgba(255,255,255,0.2);
+          color: var(--color-text-muted);
           pointer-events: none;
           height: 0;
         }
-        .tiptap-content .ProseMirror h2 { font-size: 1.35rem; font-weight: 700; margin: 1.5rem 0 0.75rem; color: white; }
-        .tiptap-content .ProseMirror h3 { font-size: 1.1rem; font-weight: 700; margin: 1.25rem 0 0.5rem; color: white; }
+        .tiptap-content .ProseMirror h2 { font-size: 1.35rem; font-weight: 700; margin: 1.5rem 0 0.75rem; color: var(--color-text-primary); }
+        .tiptap-content .ProseMirror h3 { font-size: 1.1rem; font-weight: 700; margin: 1.25rem 0 0.5rem; color: var(--color-text-primary); }
         .tiptap-content .ProseMirror ul, .tiptap-content .ProseMirror ol { padding-left: 1.5rem; margin: 0.75rem 0; }
         .tiptap-content .ProseMirror li { margin: 0.25rem 0; }
-        .tiptap-content .ProseMirror blockquote { border-left: 3px solid #D4A843; padding-left: 1rem; margin: 1rem 0; color: rgba(255,255,255,0.6); font-style: italic; }
-        .tiptap-content .ProseMirror a { color: #D4A843; text-decoration: underline; }
+        .tiptap-content .ProseMirror blockquote { border-left: 3px solid var(--color-gold); padding-left: 1rem; margin: 1rem 0; color: var(--color-text-secondary); font-style: italic; }
+        .tiptap-content .ProseMirror a { color: var(--color-gold-dark); text-decoration: underline; }
         .tiptap-content .ProseMirror img { max-width: 100%; border-radius: 0.75rem; margin: 1rem 0; }
-        .tiptap-content .ProseMirror strong { color: white; font-weight: 700; }
-        .tiptap-content .ProseMirror code { background: rgba(212,168,67,0.1); color: #D4A843; padding: 0.15em 0.4em; border-radius: 0.25em; font-size: 0.85em; }
-        .tiptap-content .ProseMirror pre { background: rgba(0,0,0,0.4); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; }
+        .tiptap-content .ProseMirror strong { color: var(--color-text-primary); font-weight: 700; }
+        .tiptap-content .ProseMirror code { background: rgba(212,168,67,0.1); color: var(--color-gold-dark); padding: 0.15em 0.4em; border-radius: 0.25em; font-size: 0.85em; }
+        .tiptap-content .ProseMirror pre { background: var(--color-midnight); border-radius: 0.75rem; padding: 1rem; overflow-x: auto; }
         .tiptap-content .ProseMirror pre code { background: none; color: rgba(255,255,255,0.85); padding: 0; }
-        .prose-blog h2 { font-size: 1.35rem; font-weight: 700; margin: 1.5rem 0 0.75rem; color: white; }
-        .prose-blog h3 { font-size: 1.1rem; font-weight: 700; margin: 1.25rem 0 0.5rem; color: white; }
+        .prose-blog h2 { font-size: 1.35rem; font-weight: 700; margin: 1.5rem 0 0.75rem; color: var(--color-text-primary); }
+        .prose-blog h3 { font-size: 1.1rem; font-weight: 700; margin: 1.25rem 0 0.5rem; color: var(--color-text-primary); }
         .prose-blog ul, .prose-blog ol { padding-left: 1.5rem; margin: 0.75rem 0; }
-        .prose-blog blockquote { border-left: 3px solid #D4A843; padding-left: 1rem; color: rgba(255,255,255,0.6); font-style: italic; }
-        .prose-blog a { color: #D4A843; text-decoration: underline; }
-        .prose-blog strong { color: white; font-weight: 700; }
+        .prose-blog blockquote { border-left: 3px solid var(--color-gold); padding-left: 1rem; color: var(--color-text-secondary); font-style: italic; }
+        .prose-blog a { color: var(--color-gold-dark); text-decoration: underline; }
+        .prose-blog strong { color: var(--color-text-primary); font-weight: 700; }
         .prose-blog img { max-width: 100%; border-radius: 0.75rem; margin: 1rem 0; }
       `}</style>
     </form>

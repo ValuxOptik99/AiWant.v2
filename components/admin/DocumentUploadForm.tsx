@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Upload, Loader2 } from "lucide-react";
+import { LIGHT_INPUT_CLASS, LIGHT_INPUT_STYLE } from "@/components/dashboard/form-styles";
 
 const DOC_TYPES = [
   { value: "CONTRACT", label: "Contract" },
@@ -20,9 +21,7 @@ const INVOICE_STATUSES = [
   { value: "CANCELLED", label: "Anulată" },
 ];
 
-const inputClass = "w-full px-3 py-2.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#D4A843] placeholder:text-[#8A9BB5]";
-const inputStyle = { background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "white" };
-const labelClass = "block text-xs font-semibold text-[#8A9BB5] uppercase tracking-wider mb-1";
+const labelClass = "block text-xs font-semibold uppercase tracking-wider mb-1";
 
 const defaultDueDate = () => new Date(Date.now() + 15 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
@@ -82,34 +81,34 @@ export default function DocumentUploadForm({ projectId }: { projectId: string })
   return (
     <form
       onSubmit={handleSubmit}
-      className="p-5 rounded-2xl space-y-4"
-      style={{ background: "rgba(21,40,71,0.6)", border: "1px solid rgba(255,255,255,0.08)" }}
+      className="p-4 sm:p-5 rounded-xl space-y-4"
+      style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}
     >
-      <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-        <Upload size={15} style={{ color: "#D4A843" }} />
+      <h2 className="text-sm font-semibold flex items-center gap-2" style={{ color: "var(--color-text-primary)" }}>
+        <Upload size={15} style={{ color: "var(--color-gold)" }} />
         Încarcă document
       </h2>
 
       <div>
-        <label className={labelClass}>Fișier *</label>
+        <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Fișier *</label>
         <input
           type="file" required
           onChange={(e) => setFile(e.target.files?.[0] || null)}
-          className="w-full text-sm text-[#8A9BB5] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:cursor-pointer"
-          style={{ color: "#8A9BB5" }}
+          className="w-full text-sm file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:cursor-pointer"
+          style={{ color: "var(--color-text-secondary)" }}
         />
       </div>
 
       <div>
-        <label className={labelClass}>Nume document</label>
-        <input className={inputClass} style={inputStyle} value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="Lasă gol pentru numele fișierului" />
+        <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Nume document</label>
+        <input className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="Lasă gol pentru numele fișierului" />
       </div>
 
       <div>
-        <label className={labelClass}>Tip *</label>
-        <select className={inputClass} style={inputStyle} value={form.type} onChange={(e) => set("type", e.target.value)}>
+        <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Tip *</label>
+        <select className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.type} onChange={(e) => set("type", e.target.value)}>
           {DOC_TYPES.map((t) => (
-            <option key={t.value} value={t.value} style={{ background: "#152847" }}>{t.label}</option>
+            <option key={t.value} value={t.value}>{t.label}</option>
           ))}
         </select>
       </div>
@@ -117,22 +116,22 @@ export default function DocumentUploadForm({ projectId }: { projectId: string })
       {isInvoice && (
         <>
           <div>
-            <label className={labelClass}>Număr factură</label>
-            <input className={inputClass} style={inputStyle} value={form.invoiceNumber} onChange={(e) => set("invoiceNumber", e.target.value)} placeholder="2024-001" />
+            <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Număr factură</label>
+            <input className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.invoiceNumber} onChange={(e) => set("invoiceNumber", e.target.value)} placeholder="2024-001" />
           </div>
           <div>
-            <label className={labelClass}>Sumă (€)</label>
-            <input type="number" className={inputClass} style={inputStyle} value={form.invoiceAmount} onChange={(e) => set("invoiceAmount", e.target.value)} placeholder="1500" />
+            <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Sumă (€)</label>
+            <input type="number" className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.invoiceAmount} onChange={(e) => set("invoiceAmount", e.target.value)} placeholder="1500" />
           </div>
           <div>
-            <label className={labelClass}>Scadență</label>
-            <input type="date" className={inputClass} style={inputStyle} value={form.invoiceDueDate} onChange={(e) => set("invoiceDueDate", e.target.value)} />
+            <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Scadență</label>
+            <input type="date" className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.invoiceDueDate} onChange={(e) => set("invoiceDueDate", e.target.value)} />
           </div>
           <div>
-            <label className={labelClass}>Status factură</label>
-            <select className={inputClass} style={inputStyle} value={form.invoiceStatus} onChange={(e) => set("invoiceStatus", e.target.value)}>
+            <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Status factură</label>
+            <select className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.invoiceStatus} onChange={(e) => set("invoiceStatus", e.target.value)}>
               {INVOICE_STATUSES.map((s) => (
-                <option key={s.value} value={s.value} style={{ background: "#152847" }}>{s.label}</option>
+                <option key={s.value} value={s.value}>{s.label}</option>
               ))}
             </select>
           </div>
@@ -140,16 +139,16 @@ export default function DocumentUploadForm({ projectId }: { projectId: string })
       )}
 
       <div>
-        <label className={labelClass}>Descriere</label>
-        <textarea className={inputClass} style={inputStyle} rows={2} value={form.description} onChange={(e) => set("description", e.target.value)} />
+        <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Descriere</label>
+        <textarea className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} rows={2} value={form.description} onChange={(e) => set("description", e.target.value)} />
       </div>
 
       {error && <p className="text-xs text-center" style={{ color: "#EF4444" }}>{error}</p>}
 
       <button
         type="submit" disabled={loading || !file}
-        className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-[#0E1D33] transition-all hover:opacity-90 disabled:opacity-50"
-        style={{ background: "#D4A843" }}
+        className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition-all hover:opacity-90 disabled:opacity-50"
+        style={{ background: "var(--color-gold)", color: "#0E1D33", minHeight: 44 }}
       >
         {loading ? <Loader2 size={15} className="animate-spin" /> : <Upload size={15} />}
         {loading ? "Se încarcă..." : "Încarcă"}

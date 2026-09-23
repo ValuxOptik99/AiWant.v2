@@ -42,7 +42,7 @@ export default function DeleteBlogPostButton({
         <button
           onClick={() => setConfirming(false)}
           className="text-xs px-2.5 py-1.5 rounded-lg transition-all"
-          style={{ color: "#8A9BB5", border: "1px solid rgba(255,255,255,0.08)" }}
+          style={{ color: "var(--color-text-secondary)", border: "1px solid var(--color-border)" }}
         >
           Anulează
         </button>
@@ -54,10 +54,8 @@ export default function DeleteBlogPostButton({
     <button
       onClick={() => setConfirming(true)}
       title={`Șterge "${postTitle}"`}
-      className="w-8 h-8 rounded-lg flex items-center justify-center transition-all"
+      className="w-8 h-8 rounded-lg flex items-center justify-center transition-all hover:bg-red-100"
       style={{ background: "rgba(239,68,68,0.08)", color: "#EF4444" }}
-      onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(239,68,68,0.18)"; }}
-      onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(239,68,68,0.08)"; }}
     >
       <Trash2 size={14} />
     </button>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Save } from "lucide-react";
+import { LIGHT_INPUT_CLASS, LIGHT_INPUT_STYLE } from "@/components/dashboard/form-styles";
 
 type Client = { id: string; name: string; company: string | null; email: string };
 type Project = {
@@ -29,9 +30,7 @@ const STATUS_OPTIONS = [
   { value: "PAUSED", label: "Pauzat" },
 ];
 
-const inputClass = "w-full px-4 py-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#D4A843] placeholder:text-[#8A9BB5]";
-const inputStyle = { background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "white" };
-const labelClass = "block text-xs font-semibold text-[#8A9BB5] uppercase tracking-wider mb-1.5";
+const labelClass = "block text-xs font-semibold uppercase tracking-wider mb-1.5";
 
 export default function ProjectEditForm({ project, clients }: { project: Project; clients: Client[] }) {
   const router = useRouter();
@@ -74,20 +73,20 @@ export default function ProjectEditForm({ project, clients }: { project: Project
   };
 
   return (
-    <form onSubmit={handleSubmit} className="p-6 rounded-2xl space-y-5" style={{ background: "rgba(21,40,71,0.6)", border: "1px solid rgba(255,255,255,0.08)" }}>
-      <h2 className="text-base font-semibold text-white">Editează proiect</h2>
+    <form onSubmit={handleSubmit} className="p-4 sm:p-6 rounded-xl space-y-5" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+      <h2 className="text-base font-semibold" style={{ color: "var(--color-text-primary)" }}>Editează proiect</h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2">
-          <label className={labelClass}>Nume proiect *</label>
-          <input className={inputClass} style={inputStyle} value={form.name} onChange={(e) => set("name", e.target.value)} required />
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Nume proiect *</label>
+          <input className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.name} onChange={(e) => set("name", e.target.value)} required />
         </div>
 
         <div>
-          <label className={labelClass}>Client *</label>
-          <select className={inputClass} style={inputStyle} value={form.clientId} onChange={(e) => set("clientId", e.target.value)} required>
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Client *</label>
+          <select className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.clientId} onChange={(e) => set("clientId", e.target.value)} required>
             {clients.map((c) => (
-              <option key={c.id} value={c.id} style={{ background: "#152847" }}>
+              <option key={c.id} value={c.id}>
                 {c.name}{c.company ? ` (${c.company})` : ""}
               </option>
             ))}
@@ -95,62 +94,62 @@ export default function ProjectEditForm({ project, clients }: { project: Project
         </div>
 
         <div>
-          <label className={labelClass}>Status *</label>
-          <select className={inputClass} style={inputStyle} value={form.status} onChange={(e) => set("status", e.target.value)}>
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Status *</label>
+          <select className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.status} onChange={(e) => set("status", e.target.value)}>
             {STATUS_OPTIONS.map((s) => (
-              <option key={s.value} value={s.value} style={{ background: "#152847" }}>{s.label}</option>
+              <option key={s.value} value={s.value}>{s.label}</option>
             ))}
           </select>
         </div>
 
         <div className="sm:col-span-2">
-          <label className={labelClass}>Descriere</label>
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Descriere</label>
           <textarea
-            className={inputClass} style={inputStyle} rows={3}
+            className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} rows={3}
             value={form.description} onChange={(e) => set("description", e.target.value)}
           />
         </div>
 
         <div>
-          <label className={labelClass}>Domeniu (ex: client.ro)</label>
-          <input className={inputClass} style={inputStyle} value={form.domain} onChange={(e) => set("domain", e.target.value)} placeholder="client.ro" />
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Domeniu (ex: client.ro)</label>
+          <input className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.domain} onChange={(e) => set("domain", e.target.value)} placeholder="client.ro" />
         </div>
 
         <div>
-          <label className={labelClass}>Valoare totală (€)</label>
-          <input type="number" className={inputClass} style={inputStyle} value={form.totalValue} onChange={(e) => set("totalValue", e.target.value)} placeholder="5000" />
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Valoare totală (€)</label>
+          <input type="number" className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.totalValue} onChange={(e) => set("totalValue", e.target.value)} placeholder="5000" />
         </div>
 
         <div>
-          <label className={labelClass}>Abonament lunar (€)</label>
-          <input type="number" className={inputClass} style={inputStyle} value={form.monthlyFee} onChange={(e) => set("monthlyFee", e.target.value)} placeholder="200" />
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Abonament lunar (€)</label>
+          <input type="number" className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.monthlyFee} onChange={(e) => set("monthlyFee", e.target.value)} placeholder="200" />
         </div>
 
         <div>
-          <label className={labelClass}>Data start</label>
-          <input type="date" className={inputClass} style={inputStyle} value={form.startDate} onChange={(e) => set("startDate", e.target.value)} />
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Data start</label>
+          <input type="date" className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.startDate} onChange={(e) => set("startDate", e.target.value)} />
         </div>
 
         <div>
-          <label className={labelClass}>Data finalizare</label>
-          <input type="date" className={inputClass} style={inputStyle} value={form.endDate} onChange={(e) => set("endDate", e.target.value)} />
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>Data finalizare</label>
+          <input type="date" className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.endDate} onChange={(e) => set("endDate", e.target.value)} />
         </div>
 
         <div>
-          <label className={labelClass}>GA4 Property ID</label>
-          <input className={inputClass} style={inputStyle} value={form.gaPropertyId} onChange={(e) => set("gaPropertyId", e.target.value)} placeholder="properties/123456789" />
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>GA4 Property ID</label>
+          <input className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.gaPropertyId} onChange={(e) => set("gaPropertyId", e.target.value)} placeholder="properties/123456789" />
         </div>
 
         <div>
-          <label className={labelClass}>GA4 Measurement ID</label>
-          <input className={inputClass} style={inputStyle} value={form.gaMeasurementId} onChange={(e) => set("gaMeasurementId", e.target.value)} placeholder="G-XXXXXXXXXX" />
+          <label className={labelClass} style={{ color: "var(--color-text-secondary)" }}>GA4 Measurement ID</label>
+          <input className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} value={form.gaMeasurementId} onChange={(e) => set("gaMeasurementId", e.target.value)} placeholder="G-XXXXXXXXXX" />
         </div>
       </div>
 
       <button
         type="submit" disabled={loading}
-        className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-[#0E1D33] transition-all hover:opacity-90 disabled:opacity-60"
-        style={{ background: saved ? "#10B981" : "#D4A843", color: saved ? "white" : "#0E1D33" }}
+        className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:opacity-90 disabled:opacity-60"
+        style={{ background: saved ? "#10B981" : "var(--color-gold)", color: saved ? "white" : "#0E1D33" }}
       >
         {loading ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
         {saved ? "Salvat!" : loading ? "Se salvează..." : "Salvează modificările"}
