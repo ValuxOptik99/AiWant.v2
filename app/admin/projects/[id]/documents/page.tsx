@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { redirect, notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Download } from "lucide-react";
 import { DOCUMENT_TYPE_LABELS, INVOICE_STATUS_LABELS, INVOICE_STATUS_COLORS, formatFileSize, formatDate } from "@/lib/portal-utils";
 import DocumentUploadForm from "@/components/admin/DocumentUploadForm";
 
@@ -41,8 +41,47 @@ export default async function AdminProjectDocumentsPage({ params }: Props) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2">
-          <div className="rounded-xl overflow-hidden" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+        <div className="lg:col-span-2 space-y-3 lg:space-y-0">
+          {/* Mobile cards */}
+          <div className="md:hidden space-y-3">
+            {documents.map((doc) => (
+              <div key={doc.id} className="rounded-xl p-4" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+                <p className="font-medium break-words" style={{ color: "var(--color-text-primary)" }}>{doc.name}</p>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-xs" style={{ color: "var(--color-text-secondary)" }}>
+                  <span>{DOCUMENT_TYPE_LABELS[doc.type]}</span>
+                  {doc.fileSize && <span>{formatFileSize(doc.fileSize)}</span>}
+                  <span>{formatDate(doc.createdAt)}</span>
+                </div>
+                {doc.invoiceStatus && (
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                    <span className="px-2 py-0.5 rounded-full font-semibold" style={INVOICE_STATUS_COLORS[doc.invoiceStatus]}>
+                      {INVOICE_STATUS_LABELS[doc.invoiceStatus]}
+                    </span>
+                    {doc.invoiceNumber && (
+                      <span style={{ color: "var(--color-gold)" }}>#{doc.invoiceNumber} · €{doc.invoiceAmount?.toLocaleString()}</span>
+                    )}
+                  </div>
+                )}
+                <a
+                  href={doc.fileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 w-full flex items-center justify-center gap-2 text-sm font-semibold rounded-lg"
+                  style={{ background: "rgba(212,168,67,0.1)", color: "var(--color-gold)", minHeight: 44 }}
+                >
+                  <Download size={14} /> Descarcă
+                </a>
+              </div>
+            ))}
+            {documents.length === 0 && (
+              <p className="py-10 text-center text-sm rounded-xl" style={{ background: "#fff", border: "1px solid var(--color-border-warm)", color: "var(--color-text-secondary)" }}>
+                Niciun document încărcat.
+              </p>
+            )}
+          </div>
+
+          {/* Desktop table */}
+          <div className="hidden md:block rounded-xl overflow-hidden" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>

@@ -33,7 +33,53 @@ export default async function AdminProjectsPage() {
         }
       />
 
-      <div className="rounded-xl overflow-hidden" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+      {/* Mobile cards */}
+      <div className="md:hidden space-y-3">
+        {projects.map((project) => (
+          <div key={project.id} className="rounded-xl p-4" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+            <div className="flex items-start justify-between gap-2">
+              <p className="font-medium break-words" style={{ color: "var(--color-text-primary)" }}>{project.name}</p>
+              <span className="flex-shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold" style={ADMIN_PROJECT_STATUS_COLORS[project.status]}>
+                {PROJECT_STATUS_LABELS[project.status]}
+              </span>
+            </div>
+            {project.domain && (
+              <a
+                href={`https://${project.domain}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs flex items-center gap-1 mt-1 w-fit hover:underline"
+                style={{ color: "var(--color-text-secondary)" }}
+              >
+                {project.domain} <ExternalLink size={10} />
+              </a>
+            )}
+            <p className="text-sm mt-2" style={{ color: "var(--color-text-primary)" }}>{project.client.name}</p>
+            <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>{project.client.company || project.client.email}</p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs" style={{ color: "var(--color-text-secondary)" }}>
+              {project.totalValue ? <span className="font-medium" style={{ color: "var(--color-text-primary)" }}>€{project.totalValue.toLocaleString()}</span> : <span>—</span>}
+              {project.monthlyFee && <span>+€{project.monthlyFee}/lună</span>}
+              <span className="flex items-center gap-1">
+                <Calendar size={12} />
+                {project.startDate ? formatDate(project.startDate) : "—"}
+              </span>
+            </div>
+            <Link
+              href={`/admin/projects/${project.id}`}
+              className="mt-3 w-full flex items-center justify-center text-sm font-semibold rounded-lg"
+              style={{ background: "rgba(212,168,67,0.1)", color: "var(--color-gold)", minHeight: 44 }}
+            >
+              Gestionează
+            </Link>
+          </div>
+        ))}
+        {projects.length === 0 && (
+          <p className="px-6 py-12 text-center text-sm" style={{ color: "var(--color-text-secondary)" }}>Niciun proiect creat încă.</p>
+        )}
+      </div>
+
+      {/* Desktop table */}
+      <div className="hidden md:block rounded-xl overflow-hidden" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>

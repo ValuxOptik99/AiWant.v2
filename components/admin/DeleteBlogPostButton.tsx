@@ -33,16 +33,16 @@ export default function DeleteBlogPostButton({
         <button
           onClick={handleDelete}
           disabled={deleting}
-          className="flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg font-semibold transition-all"
-          style={{ background: "rgba(239,68,68,0.15)", color: "#EF4444" }}
+          className="flex items-center justify-center gap-1 text-xs px-2.5 rounded-lg font-semibold transition-all"
+          style={{ background: "rgba(239,68,68,0.15)", color: "#EF4444", minHeight: 44 }}
         >
           {deleting ? <Loader2 size={11} className="animate-spin" /> : null}
           Confirmă
         </button>
         <button
           onClick={() => setConfirming(false)}
-          className="text-xs px-2.5 py-1.5 rounded-lg transition-all"
-          style={{ color: "var(--color-text-secondary)", border: "1px solid var(--color-border)" }}
+          className="flex items-center justify-center text-xs px-2.5 rounded-lg transition-all"
+          style={{ color: "var(--color-text-secondary)", border: "1px solid var(--color-border)", minHeight: 44 }}
         >
           Anulează
         </button>
@@ -54,10 +54,11 @@ export default function DeleteBlogPostButton({
     <button
       onClick={() => setConfirming(true)}
       title={`Șterge "${postTitle}"`}
-      className="w-8 h-8 rounded-lg flex items-center justify-center transition-all hover:bg-red-100"
-      style={{ background: "rgba(239,68,68,0.08)", color: "#EF4444" }}
+      aria-label={`Șterge "${postTitle}"`}
+      className="flex-shrink-0 rounded-lg flex items-center justify-center transition-all hover:bg-red-100"
+      style={{ width: 44, height: 44, background: "rgba(239,68,68,0.08)", color: "#EF4444" }}
     >
-      <Trash2 size={14} />
+      <Trash2 size={16} />
     </button>
   );
 }
