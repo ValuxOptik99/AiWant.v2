@@ -11,9 +11,9 @@ function ProfileRow({ label, value }: { label: string; value: string | string[] 
   if (value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0)) return null;
   const display = Array.isArray(value) ? value.join(", ") : typeof value === "boolean" ? (value ? "Da" : "Nu") : String(value);
   return (
-    <div className="flex gap-3 py-2 border-b text-sm last:border-0" style={{ borderColor: "var(--color-border)" }}>
-      <span className="flex-shrink-0 font-medium w-44" style={{ color: "var(--color-text-secondary)" }}>{label}</span>
-      <span style={{ color: "var(--color-text-primary)" }}>{display}</span>
+    <div className="flex flex-col sm:flex-row gap-1 sm:gap-3 py-2 border-b text-sm last:border-0" style={{ borderColor: "var(--color-border)" }}>
+      <span className="flex-shrink-0 font-medium sm:w-44" style={{ color: "var(--color-text-secondary)" }}>{label}</span>
+      <span className="break-words" style={{ color: "var(--color-text-primary)" }}>{display}</span>
     </div>
   );
 }
@@ -49,17 +49,17 @@ export default async function AdminClientDetailPage({ params }: Props) {
         <Link href="/admin/clients" className="hover:underline" style={{ color: "var(--color-gold)" }}>Clienti</Link>
         <span>/</span><span>{user.name}</span>
       </div>
-      <div className="rounded-xl p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>{user.name}</h1>
-            <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>{user.email}</p>
-            {user.company && <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>{user.company}</p>}
-            {user.phone && <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>{user.phone}</p>}
+      <div className="rounded-xl p-4 sm:p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-bold break-words" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>{user.name}</h1>
+            <a href={`mailto:${user.email}`} className="text-sm mt-1 block hover:underline break-all" style={{ color: "var(--color-text-secondary)" }}>{user.email}</a>
+            {user.company && <p className="text-sm break-words" style={{ color: "var(--color-text-secondary)" }}>{user.company}</p>}
+            {user.phone && <a href={`tel:${user.phone}`} className="text-sm block" style={{ color: "var(--color-text-secondary)" }}>{user.phone}</a>}
           </div>
-          <div className="flex flex-col gap-2 items-end">
+          <div className="flex flex-wrap items-center sm:flex-col sm:items-end gap-2">
             {user.role === "PENDING" && <ApprovalActions userId={user.id} />}
-            <div className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full" style={{ background: user.onboardingCompleted ? "rgba(16,185,129,0.1)" : "rgba(245,158,11,0.1)", color: user.onboardingCompleted ? "#10B981" : "#F59E0B" }}>
+            <div className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full flex-shrink-0" style={{ background: user.onboardingCompleted ? "rgba(16,185,129,0.1)" : "rgba(245,158,11,0.1)", color: user.onboardingCompleted ? "#10B981" : "#F59E0B" }}>
               {user.onboardingCompleted ? <><CheckCircle size={11} /> Onboarding complet</> : <><Clock size={11} /> Onboarding incomplet</>}
             </div>
             <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>Inregistrat: {formatDate(user.createdAt)}</p>

@@ -33,7 +33,34 @@ export default async function AdminProjectDetailPage({ params }: Props) {
 
   return (
     <div className="max-w-5xl space-y-6 md:space-y-8">
-      <div className="flex items-center gap-3 flex-wrap">
+      {/* Mobile header: back + title wraps on line 1, client + status on line 2 */}
+      <div className="sm:hidden space-y-2">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/admin/projects"
+            className="flex-shrink-0 flex items-center justify-center rounded-lg transition-colors"
+            style={{ width: 44, height: 44, color: "var(--color-text-secondary)" }}
+          >
+            <ArrowLeft size={20} />
+          </Link>
+          <h1 className="text-xl font-bold break-words min-w-0" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>{project.name}</h1>
+        </div>
+        <div className="flex items-center gap-2 flex-wrap pl-[56px]">
+          <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>
+            Client: {project.client.name}
+            {project.client.company ? ` · ${project.client.company}` : ""}
+          </p>
+          <span
+            className="px-3 py-1 rounded-full text-xs font-semibold"
+            style={ADMIN_PROJECT_STATUS_COLORS[project.status]}
+          >
+            {PROJECT_STATUS_LABELS[project.status]}
+          </span>
+        </div>
+      </div>
+
+      {/* Desktop header: unchanged from prompt 3 */}
+      <div className="hidden sm:flex items-center gap-3 flex-wrap">
         <Link
           href="/admin/projects"
           className="flex-shrink-0 flex items-center justify-center rounded-lg transition-colors"
@@ -57,11 +84,11 @@ export default async function AdminProjectDetailPage({ params }: Props) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-6">
+        <div className="order-2 lg:order-1 lg:col-span-2 space-y-6">
           <ProjectEditForm project={project} clients={clients} />
         </div>
 
-        <div className="space-y-4">
+        <div className="order-1 lg:order-2 space-y-4">
           <Link
             href={`/admin/projects/${project.id}/documents`}
             className="flex items-center gap-3 p-4 rounded-xl transition-shadow hover:shadow-md"
