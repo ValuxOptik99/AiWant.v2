@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { headers } from "next/headers";
 import Sidebar from "@/components/portal/Sidebar";
 import Providers from "@/components/portal/Providers";
+import DashboardShell from "@/components/dashboard/DashboardShell";
 
 export const metadata = { title: "Portal Client | AiWANT", robots: "noindex" };
 
@@ -36,16 +37,17 @@ export default async function PortalLayout({ children }: { children: React.React
 
   return (
     <Providers>
-      <div className="flex min-h-screen" style={{ background: "var(--color-surface)" }}>
-        <Sidebar
-          unreadCount={unreadCount}
-          userName={session.user.name ?? ""}
-          userEmail={session.user.email ?? ""}
-        />
-        <main className="flex-1 min-w-0 p-6 md:p-8">
-          {children}
-        </main>
-      </div>
+      <DashboardShell
+        nav={
+          <Sidebar
+            unreadCount={unreadCount}
+            userName={session.user.name ?? ""}
+            userEmail={session.user.email ?? ""}
+          />
+        }
+      >
+        {children}
+      </DashboardShell>
     </Providers>
   );
 }

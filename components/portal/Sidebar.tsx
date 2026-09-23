@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -14,11 +14,12 @@ import {
   Settings,
   LogOut,
   Menu,
-  X,
   ExternalLink,
   ChevronRight,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import MobileTopBar from "@/components/dashboard/MobileTopBar";
+import MobileBottomNav, { type BottomNavItem } from "@/components/dashboard/MobileBottomNav";
+import MobileDrawer from "@/components/dashboard/MobileDrawer";
 
 const NAV = [
   { label: "Dashboard", href: "/portal", icon: LayoutDashboard },
@@ -29,18 +30,21 @@ const NAV = [
   { label: "Setări", href: "/portal/settings", icon: Settings },
 ];
 
+const DRAWER_LINKS = [
+  { label: "Documente", href: "/portal/documents", icon: FileText },
+  { label: "Setări", href: "/portal/settings", icon: Settings },
+];
+
 function SidebarContent({
   pathname,
   unreadCount,
   userName,
   userEmail,
-  onClose,
 }: {
   pathname: string;
   unreadCount: number;
   userName: string;
   userEmail: string;
-  onClose?: () => void;
 }) {
   return (
     <div className="flex flex-col h-full" style={{ background: "var(--color-midnight)" }}>
@@ -51,11 +55,6 @@ function SidebarContent({
           <div className="font-black text-base tracking-widest" style={{ color: "var(--color-text-on-dark)", fontFamily: "var(--font-display)" }}>AiWANT</div>
           <div className="text-[8px] font-semibold" style={{ color: "var(--color-gold)", letterSpacing: "0.1em" }}>CLIENT PORTAL</div>
         </div>
-        {onClose && (
-          <button onClick={onClose} className="ml-auto" style={{ color: "var(--color-text-muted)" }}>
-            <X size={20} />
-          </button>
-        )}
       </div>
 
       {/* Nav */}
@@ -67,7 +66,6 @@ function SidebarContent({
             <Link
               key={item.href}
               href={item.href}
-              onClick={onClose}
               className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-150 group relative"
               style={{
                 background: isActive ? "rgba(212,168,67,0.12)" : "transparent",
@@ -112,39 +110,119 @@ function SidebarContent({
   );
 }
 
+function DrawerNav({ userName, userEmail }: { userName: string; userEmail: string }) {
+  return (
+    <div className="flex flex-col h-full">
+      <nav className="flex-1 px-2 py-2 space-y-1">
+        {DRAWER_LINKS.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium"
+              style={{ color: "var(--color-text-on-dark)" }}
+            >
+              <Icon size={18} strokeWidth={1.8} />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="px-2 pb-2 space-y-2 border-t pt-4" style={{ borderColor: "var(--color-border-dark)" }}>
+        <Link href="/" className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm" style={{ color: "var(--color-text-muted)" }}>
+          <ExternalLink size={16} />
+          Înapoi la site
+        </Link>
+
+        <div className="px-4 py-3 rounded-xl" style={{ background: "rgba(255,255,255,0.03)" }}>
+          <p className="text-sm font-medium truncate" style={{ color: "var(--color-text-on-dark)" }}>{userName}</p>
+          <p className="text-xs truncate" style={{ color: "var(--color-text-muted)" }}>{userEmail}</p>
+        </div>
+
+        <button
+          onClick={() => signOut({ callbackUrl: "/" })}
+          className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm"
+          style={{ color: "var(--color-text-muted)" }}
+        >
+          <LogOut size={16} />
+          Deconectare
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function Sidebar({ unreadCount, userName, userEmail }: { unreadCount: number; userName: string; userEmail: string }) {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+
+  const BOTTOM_ITEMS: BottomNavItem[] = [
+    { label: "Acasă", href: "/portal", icon: LayoutDashboard, exact: true },
+    { label: "Proiecte", href: "/portal/projects", icon: FolderKanban },
+    { label: "Facturi", href: "/portal/invoices", icon: Receipt },
+    { label: "Notificări", href: "/portal/notifications", icon: Bell, badge: unreadCount },
+  ];
 
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden md:flex flex-col w-64 flex-shrink-0 sticky top-0 h-screen" style={{ background: "var(--color-midnight)", borderRight: "1px solid var(--color-border-dark)" }}>
+      <aside className="hidden md:flex flex-col w-64 flex-shrink-0 sticky top-0 h-dvh" style={{ background: "var(--color-midnight)", borderRight: "1px solid var(--color-border-dark)" }}>
         <SidebarContent pathname={pathname} unreadCount={unreadCount} userName={userName} userEmail={userEmail} />
       </aside>
 
       {/* Mobile top bar */}
-      <div className="md:hidden flex items-center justify-between px-4 py-4 sticky top-0 z-40" style={{ background: "var(--color-midnight)", borderBottom: "1px solid var(--color-border-dark)" }}>
-        <div className="flex items-center gap-2">
-          <Image src="/images/logo.png" alt="AiWANT" width={32} height={32} style={{ height: 32, width: "auto" }} />
-          <span className="font-black text-sm tracking-widest" style={{ color: "var(--color-text-on-dark)", fontFamily: "var(--font-display)" }}>AiWANT</span>
-        </div>
-        <button onClick={() => setMobileOpen(true)} style={{ color: "var(--color-text-on-dark)" }}>
-          <Menu size={22} />
-        </button>
-      </div>
+      <MobileTopBar
+        homeHref="/portal"
+        label="CLIENT PORTAL"
+        labelColor="var(--color-gold)"
+        background="var(--color-midnight)"
+        borderColor="var(--color-border-dark)"
+        rightSlot={
+          <Link
+            href="/portal/notifications"
+            aria-label="Notificări"
+            className="relative flex items-center justify-center"
+            style={{ width: 44, height: 44, color: "var(--color-text-on-dark)" }}
+          >
+            <Bell size={20} />
+            {unreadCount > 0 && (
+              <span
+                className="absolute top-2 right-2 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-bold flex items-center justify-center"
+                style={{ background: "var(--color-gold)", color: "var(--color-midnight)" }}
+              >
+                {unreadCount > 9 ? "9+" : unreadCount}
+              </span>
+            )}
+          </Link>
+        }
+      />
+
+      {/* Mobile bottom nav */}
+      <MobileBottomNav
+        items={BOTTOM_ITEMS}
+        accentColor="var(--color-gold)"
+        background="var(--color-midnight)"
+        borderColor="var(--color-border-dark)"
+        mutedColor="var(--color-text-muted)"
+        moreLabel="Mai mult"
+        moreIcon={Menu}
+        onMoreClick={() => setDrawerOpen(true)}
+        moreButtonRef={moreButtonRef}
+      />
 
       {/* Mobile drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div className="fixed inset-0 z-50 md:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} style={{ background: "rgba(0,0,0,0.6)" }} onClick={() => setMobileOpen(false)} />
-            <motion.div className="fixed inset-y-0 left-0 z-50 w-72 md:hidden" initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-              <SidebarContent pathname={pathname} unreadCount={unreadCount} userName={userName} userEmail={userEmail} onClose={() => setMobileOpen(false)} />
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      <MobileDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        label="Meniu portal client"
+        background="var(--color-midnight)"
+        triggerRef={moreButtonRef}
+      >
+        <DrawerNav userName={userName} userEmail={userEmail} />
+      </MobileDrawer>
     </>
   );
 }

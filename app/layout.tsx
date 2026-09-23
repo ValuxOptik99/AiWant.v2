@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Sora, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL, WHATSAPP_NUMBER } from "@/lib/constants";
@@ -34,6 +34,13 @@ export const metadata: Metadata = {
     locale: "ro_RO",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0E1D33",
 };
 
 const ORGANIZATION_JSON_LD = {
