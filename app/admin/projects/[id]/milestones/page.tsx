@@ -24,14 +24,18 @@ export default async function AdminProjectMilestonesPage({ params }: Props) {
   });
 
   return (
-    <div className="p-6 lg:p-8 max-w-3xl mx-auto">
-      <div className="flex items-center gap-3 mb-8">
-        <Link href={`/admin/projects/${id}`} className="text-[#8A9BB5] hover:text-white transition-colors">
+    <div className="max-w-3xl space-y-6 md:space-y-8">
+      <div className="flex items-center gap-3">
+        <Link
+          href={`/admin/projects/${id}`}
+          className="flex-shrink-0 flex items-center justify-center rounded-lg transition-colors"
+          style={{ width: 44, height: 44, color: "var(--color-text-secondary)" }}
+        >
           <ArrowLeft size={20} />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-white">Milestone-uri</h1>
-          <p className="text-sm text-[#8A9BB5] mt-0.5">{project.name}</p>
+          <h1 className="text-xl md:text-2xl font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Milestone-uri</h1>
+          <p className="text-sm mt-0.5" style={{ color: "var(--color-text-secondary)" }}>{project.name}</p>
         </div>
       </div>
 

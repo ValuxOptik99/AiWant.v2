@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { Mail, Phone, Calendar, Briefcase, ExternalLink } from "lucide-react";
 import { formatDate } from "@/lib/portal-utils";
+import PageHeader from "@/components/dashboard/PageHeader";
 
 export default async function AdminContactsPage() {
   const session = await auth();
@@ -14,26 +15,24 @@ export default async function AdminContactsPage() {
   ]);
 
   return (
-    <div className="p-6 lg:p-8 max-w-5xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-white">Formulare de contact</h1>
-        <p className="text-sm text-[#8A9BB5] mt-1">{contacts.length} mesaje primite</p>
-      </div>
+    <div className="max-w-5xl space-y-6 md:space-y-8">
+      <PageHeader title="Formulare de contact" subtitle={`${contacts.length} mesaje primite`} />
 
       <div className="space-y-4">
         {contacts.map((c) => (
           <div
             key={c.id}
-            className="p-5 rounded-2xl space-y-3"
-            style={{ background: "rgba(21,40,71,0.6)", border: "1px solid rgba(255,255,255,0.08)" }}
+            className="p-4 sm:p-5 rounded-xl space-y-3"
+            style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-base font-semibold text-white">{c.name}</p>
+                <p className="text-base font-semibold" style={{ color: "var(--color-text-primary)" }}>{c.name}</p>
                 <div className="flex flex-wrap items-center gap-3 mt-1">
                   <a
                     href={`mailto:${c.email}`}
-                    className="flex items-center gap-1.5 text-sm text-[#D4A843] hover:underline"
+                    className="flex items-center gap-1.5 text-sm hover:underline"
+                    style={{ color: "var(--color-gold)" }}
                   >
                     <Mail size={13} />
                     {c.email}
@@ -41,7 +40,8 @@ export default async function AdminContactsPage() {
                   {c.phone && (
                     <a
                       href={`tel:${c.phone}`}
-                      className="flex items-center gap-1.5 text-sm text-[#8A9BB5] hover:text-white transition-colors"
+                      className="flex items-center gap-1.5 text-sm transition-colors"
+                      style={{ color: "var(--color-text-secondary)" }}
                     >
                       <Phone size={13} />
                       {c.phone}
@@ -50,20 +50,20 @@ export default async function AdminContactsPage() {
                 </div>
               </div>
               <div className="text-right flex-shrink-0 space-y-1">
-                <div className="flex items-center gap-1.5 text-xs text-[#8A9BB5] justify-end">
+                <div className="flex items-center gap-1.5 text-xs justify-end" style={{ color: "var(--color-text-secondary)" }}>
                   <Calendar size={11} />
                   {formatDate(c.createdAt)}
                 </div>
                 {c.projectType && (
                   <div className="flex items-center gap-1.5 text-xs justify-end">
-                    <Briefcase size={11} style={{ color: "#D4A843" }} />
-                    <span style={{ color: "#D4A843" }}>{c.projectType}</span>
+                    <Briefcase size={11} style={{ color: "var(--color-gold)" }} />
+                    <span style={{ color: "var(--color-gold)" }}>{c.projectType}</span>
                   </div>
                 )}
               </div>
             </div>
 
-            <p className="text-sm text-[#CBD5E1] leading-relaxed whitespace-pre-wrap border-t pt-3" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
+            <p className="text-sm leading-relaxed whitespace-pre-wrap border-t pt-3" style={{ color: "var(--color-text-secondary)", borderColor: "var(--color-border)" }}>
               {c.message}
             </p>
 
@@ -71,7 +71,7 @@ export default async function AdminContactsPage() {
               <a
                 href={`mailto:${c.email}?subject=Re: Solicitare AiWANT`}
                 className="px-4 py-2 rounded-xl text-xs font-semibold transition-all hover:opacity-80"
-                style={{ background: "rgba(212,168,67,0.1)", color: "#D4A843" }}
+                style={{ background: "rgba(212,168,67,0.1)", color: "var(--color-gold)" }}
               >
                 Răspunde
               </a>
@@ -81,8 +81,8 @@ export default async function AdminContactsPage() {
 
         {contacts.length === 0 && (
           <div
-            className="py-16 text-center rounded-2xl text-[#8A9BB5]"
-            style={{ border: "1px dashed rgba(255,255,255,0.1)" }}
+            className="py-16 text-center rounded-xl"
+            style={{ border: "1px dashed var(--color-border)", color: "var(--color-text-secondary)" }}
           >
             Niciun mesaj primit încă.
           </div>
@@ -90,65 +90,67 @@ export default async function AdminContactsPage() {
       </div>
 
       {/* Audit leads */}
-      <div className="mt-10">
+      <div>
         <div className="mb-4">
-          <h2 className="text-lg font-bold text-white">Audituri</h2>
-          <p className="text-sm text-[#8A9BB5] mt-1">{auditLeads.length} lead-uri din auditul gratuit</p>
+          <h2 className="text-lg font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Audituri</h2>
+          <p className="text-sm mt-1" style={{ color: "var(--color-text-secondary)" }}>{auditLeads.length} lead-uri din auditul gratuit</p>
         </div>
 
         {auditLeads.length === 0 ? (
           <div
-            className="py-16 text-center rounded-2xl text-[#8A9BB5]"
-            style={{ border: "1px dashed rgba(255,255,255,0.1)" }}
+            className="py-16 text-center rounded-xl"
+            style={{ border: "1px dashed var(--color-border)", color: "var(--color-text-secondary)" }}
           >
             Niciun lead din audit încă.
           </div>
         ) : (
-          <div className="rounded-2xl overflow-hidden" style={{ background: "rgba(21,40,71,0.6)", border: "1px solid rgba(255,255,255,0.08)" }}>
-            <table className="w-full text-sm">
-              <thead>
-                <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-                  {["Site", "Scor", "Contact", "Dată"].map((h) => (
-                    <th key={h} className="text-left px-5 py-3 font-semibold text-xs uppercase tracking-wide text-[#8A9BB5]">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {auditLeads.map((lead) => (
-                  <tr key={lead.id} style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-                    <td className="px-5 py-4">
-                      <a href={lead.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm text-[#D4A843] hover:underline">
-                        {lead.url.replace(/^https?:\/\//, "")} <ExternalLink size={12} />
-                      </a>
-                    </td>
-                    <td className="px-5 py-4 font-semibold" style={{ color: lead.performanceScore !== null && lead.performanceScore >= 90 ? "#10B981" : lead.performanceScore !== null && lead.performanceScore >= 50 ? "#F59E0B" : "#EF4444" }}>
-                      {lead.performanceScore ?? "—"}/100
-                    </td>
-                    <td className="px-5 py-4">
-                      <p className="text-white font-medium">{lead.name}</p>
-                      <div className="flex flex-wrap items-center gap-3 mt-0.5">
-                        <a href={`mailto:${lead.email}`} className="flex items-center gap-1.5 text-xs text-[#8A9BB5] hover:text-white transition-colors">
-                          <Mail size={11} />
-                          {lead.email}
-                        </a>
-                        {lead.phone && (
-                          <a href={`tel:${lead.phone}`} className="flex items-center gap-1.5 text-xs text-[#8A9BB5] hover:text-white transition-colors">
-                            <Phone size={11} />
-                            {lead.phone}
-                          </a>
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-5 py-4 text-xs text-[#8A9BB5] whitespace-nowrap">
-                      <div className="flex items-center gap-1.5">
-                        <Calendar size={11} />
-                        {formatDate(lead.createdAt)}
-                      </div>
-                    </td>
+          <div className="rounded-xl overflow-hidden" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr style={{ borderBottom: "1px solid var(--color-border)", background: "var(--color-surface-warm)" }}>
+                    {["Site", "Scor", "Contact", "Dată"].map((h) => (
+                      <th key={h} className="text-left px-5 py-3 font-semibold text-xs uppercase tracking-wide" style={{ color: "var(--color-text-secondary)" }}>{h}</th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {auditLeads.map((lead) => (
+                    <tr key={lead.id} style={{ borderBottom: "1px solid var(--color-border)" }} className="hover:bg-[var(--color-surface-warm)] transition-colors">
+                      <td className="px-5 py-4">
+                        <a href={lead.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm hover:underline" style={{ color: "var(--color-gold)" }}>
+                          {lead.url.replace(/^https?:\/\//, "")} <ExternalLink size={12} />
+                        </a>
+                      </td>
+                      <td className="px-5 py-4 font-semibold" style={{ color: lead.performanceScore !== null && lead.performanceScore >= 90 ? "#10B981" : lead.performanceScore !== null && lead.performanceScore >= 50 ? "#F59E0B" : "#EF4444" }}>
+                        {lead.performanceScore ?? "—"}/100
+                      </td>
+                      <td className="px-5 py-4">
+                        <p className="font-medium" style={{ color: "var(--color-text-primary)" }}>{lead.name}</p>
+                        <div className="flex flex-wrap items-center gap-3 mt-0.5">
+                          <a href={`mailto:${lead.email}`} className="flex items-center gap-1.5 text-xs transition-colors" style={{ color: "var(--color-text-secondary)" }}>
+                            <Mail size={11} />
+                            {lead.email}
+                          </a>
+                          {lead.phone && (
+                            <a href={`tel:${lead.phone}`} className="flex items-center gap-1.5 text-xs transition-colors" style={{ color: "var(--color-text-secondary)" }}>
+                              <Phone size={11} />
+                              {lead.phone}
+                            </a>
+                          )}
+                        </div>
+                      </td>
+                      <td className="px-5 py-4 text-xs whitespace-nowrap" style={{ color: "var(--color-text-secondary)" }}>
+                        <div className="flex items-center gap-1.5">
+                          <Calendar size={11} />
+                          {formatDate(lead.createdAt)}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </div>

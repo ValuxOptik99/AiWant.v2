@@ -9,20 +9,24 @@ export default async function AdminBlogNewPage() {
   if (!session || session.user.role !== "ADMIN") redirect("/auth/login");
 
   return (
-    <div className="p-6 lg:p-8 max-w-4xl mx-auto">
-      <div className="flex items-center gap-3 mb-8">
-        <Link href="/admin/blog" className="text-[#8A9BB5] hover:text-white transition-colors">
+    <div className="max-w-4xl space-y-6 md:space-y-8">
+      <div className="flex items-center gap-3">
+        <Link
+          href="/admin/blog"
+          className="flex-shrink-0 flex items-center justify-center rounded-lg transition-colors"
+          style={{ width: 44, height: 44, color: "var(--color-text-secondary)" }}
+        >
           <ArrowLeft size={20} />
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-white">Articol nou</h1>
-          <p className="text-sm text-[#8A9BB5] mt-0.5">Completează toate câmpurile și publică articolul</p>
+          <h1 className="text-xl md:text-2xl font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Articol nou</h1>
+          <p className="text-sm mt-0.5" style={{ color: "var(--color-text-secondary)" }}>Completează toate câmpurile și publică articolul</p>
         </div>
       </div>
 
       <div
-        className="rounded-2xl p-6 lg:p-8"
-        style={{ background: "rgba(21,40,71,0.5)", border: "1px solid rgba(255,255,255,0.08)" }}
+        className="rounded-xl p-4 sm:p-6 lg:p-8"
+        style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}
       >
         <BlogPostForm mode="create" />
       </div>

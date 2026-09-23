@@ -18,15 +18,19 @@ export default async function AdminBlogEditPage({
   if (!post) notFound();
 
   return (
-    <div className="p-6 lg:p-8 max-w-4xl mx-auto">
-      <div className="flex items-center justify-between mb-8">
-        <div className="flex items-center gap-3">
-          <Link href="/admin/blog" className="text-[#8A9BB5] hover:text-white transition-colors">
+    <div className="max-w-4xl space-y-6 md:space-y-8">
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-3 min-w-0">
+          <Link
+            href="/admin/blog"
+            className="flex-shrink-0 flex items-center justify-center rounded-lg transition-colors"
+            style={{ width: 44, height: 44, color: "var(--color-text-secondary)" }}
+          >
             <ArrowLeft size={20} />
           </Link>
-          <div>
-            <h1 className="text-2xl font-bold text-white">Editează articolul</h1>
-            <p className="text-sm text-[#8A9BB5] mt-0.5 truncate max-w-xs">{post.title}</p>
+          <div className="min-w-0">
+            <h1 className="text-xl md:text-2xl font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Editează articolul</h1>
+            <p className="text-sm mt-0.5 truncate max-w-xs" style={{ color: "var(--color-text-secondary)" }}>{post.title}</p>
           </div>
         </div>
         {post.published && (
@@ -35,7 +39,7 @@ export default async function AdminBlogEditPage({
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-xs px-3 py-2 rounded-lg transition-all"
-            style={{ background: "rgba(212,168,67,0.1)", color: "#D4A843" }}
+            style={{ background: "rgba(212,168,67,0.1)", color: "var(--color-gold)" }}
           >
             <ExternalLink size={13} />
             Vezi live
@@ -44,8 +48,8 @@ export default async function AdminBlogEditPage({
       </div>
 
       <div
-        className="rounded-2xl p-6 lg:p-8"
-        style={{ background: "rgba(21,40,71,0.5)", border: "1px solid rgba(255,255,255,0.08)" }}
+        className="rounded-xl p-4 sm:p-6 lg:p-8"
+        style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}
       >
         <BlogPostForm
           mode="edit"

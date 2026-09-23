@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import AdminSettingsForm from "@/components/admin/AdminSettingsForm";
+import PageHeader from "@/components/dashboard/PageHeader";
 
 export default async function AdminSettingsPage() {
   const session = await auth();
@@ -15,11 +16,8 @@ export default async function AdminSettingsPage() {
   if (!admin) redirect("/auth/login");
 
   return (
-    <div className="p-6 lg:p-8 max-w-2xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-white">Setări cont</h1>
-        <p className="text-sm text-[#8A9BB5] mt-1">Modifică datele contului de administrator</p>
-      </div>
+    <div className="max-w-2xl space-y-6 md:space-y-8">
+      <PageHeader title="Setări cont" subtitle="Modifică datele contului de administrator" />
 
       <AdminSettingsForm admin={admin} />
     </div>

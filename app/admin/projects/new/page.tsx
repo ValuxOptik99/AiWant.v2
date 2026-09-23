@@ -16,12 +16,16 @@ export default async function AdminNewProjectPage() {
   });
 
   return (
-    <div className="p-6 lg:p-8 max-w-2xl mx-auto">
-      <div className="flex items-center gap-3 mb-8">
-        <Link href="/admin/projects" className="text-[#8A9BB5] hover:text-white transition-colors">
+    <div className="max-w-2xl space-y-6 md:space-y-8">
+      <div className="flex items-center gap-3">
+        <Link
+          href="/admin/projects"
+          className="flex-shrink-0 flex items-center justify-center rounded-lg transition-colors"
+          style={{ width: 44, height: 44, color: "var(--color-text-secondary)" }}
+        >
           <ArrowLeft size={20} />
         </Link>
-        <h1 className="text-2xl font-bold text-white">Proiect nou</h1>
+        <h1 className="text-xl md:text-2xl font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Proiect nou</h1>
       </div>
 
       <NewProjectForm clients={clients} />
