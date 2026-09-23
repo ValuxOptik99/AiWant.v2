@@ -25,13 +25,13 @@ export default async function AdminContactsPage() {
             className="p-4 sm:p-5 rounded-xl space-y-3"
             style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-base font-semibold" style={{ color: "var(--color-text-primary)" }}>{c.name}</p>
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
+              <div className="min-w-0">
+                <p className="text-base font-semibold break-words" style={{ color: "var(--color-text-primary)" }}>{c.name}</p>
                 <div className="flex flex-wrap items-center gap-3 mt-1">
                   <a
                     href={`mailto:${c.email}`}
-                    className="flex items-center gap-1.5 text-sm hover:underline"
+                    className="flex items-center gap-1.5 text-sm hover:underline break-all"
                     style={{ color: "var(--color-gold)" }}
                   >
                     <Mail size={13} />
@@ -49,13 +49,13 @@ export default async function AdminContactsPage() {
                   )}
                 </div>
               </div>
-              <div className="text-right flex-shrink-0 space-y-1">
-                <div className="flex items-center gap-1.5 text-xs justify-end" style={{ color: "var(--color-text-secondary)" }}>
+              <div className="flex flex-row sm:flex-col flex-wrap items-center sm:items-end gap-3 sm:gap-1 sm:flex-shrink-0">
+                <div className="flex items-center gap-1.5 text-xs" style={{ color: "var(--color-text-secondary)" }}>
                   <Calendar size={11} />
                   {formatDate(c.createdAt)}
                 </div>
                 {c.projectType && (
-                  <div className="flex items-center gap-1.5 text-xs justify-end">
+                  <div className="flex items-center gap-1.5 text-xs">
                     <Briefcase size={11} style={{ color: "var(--color-gold)" }} />
                     <span style={{ color: "var(--color-gold)" }}>{c.projectType}</span>
                   </div>
@@ -63,15 +63,15 @@ export default async function AdminContactsPage() {
               </div>
             </div>
 
-            <p className="text-sm leading-relaxed whitespace-pre-wrap border-t pt-3" style={{ color: "var(--color-text-secondary)", borderColor: "var(--color-border)" }}>
+            <p className="text-sm leading-relaxed whitespace-pre-wrap break-words border-t pt-3" style={{ color: "var(--color-text-secondary)", borderColor: "var(--color-border)" }}>
               {c.message}
             </p>
 
             <div className="flex gap-2 pt-1">
               <a
                 href={`mailto:${c.email}?subject=Re: Solicitare AiWANT`}
-                className="px-4 py-2 rounded-xl text-xs font-semibold transition-all hover:opacity-80"
-                style={{ background: "rgba(212,168,67,0.1)", color: "var(--color-gold)" }}
+                className="flex items-center justify-center px-4 rounded-xl text-xs font-semibold transition-all hover:opacity-80"
+                style={{ background: "rgba(212,168,67,0.1)", color: "var(--color-gold)", minHeight: 44 }}
               >
                 Răspunde
               </a>

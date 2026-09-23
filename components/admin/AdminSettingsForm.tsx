@@ -71,7 +71,7 @@ export default function AdminSettingsForm({ admin }: { admin: Admin }) {
         {profileMsg && (
           <p className="text-sm" style={{ color: profileMsg.type === "success" ? "#10B981" : "#EF4444" }}>{profileMsg.text}</p>
         )}
-        <button type="submit" disabled={loadingProfile} className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 disabled:opacity-60" style={{ background: "var(--color-gold)", color: "#0E1D33" }}>
+        <button type="submit" disabled={loadingProfile} className="flex items-center justify-center gap-2 px-5 rounded-xl text-sm font-semibold hover:opacity-90 disabled:opacity-60 w-full sm:w-auto" style={{ background: "var(--color-gold)", color: "#0E1D33", minHeight: 44 }}>
           {loadingProfile ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
           {loadingProfile ? "Se salvează..." : "Salvează"}
         </button>
@@ -94,7 +94,7 @@ export default function AdminSettingsForm({ admin }: { admin: Admin }) {
         {passwordMsg && (
           <p className="text-sm" style={{ color: passwordMsg.type === "success" ? "#10B981" : "#EF4444" }}>{passwordMsg.text}</p>
         )}
-        <button type="submit" disabled={loadingPassword} className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 disabled:opacity-60" style={{ background: "var(--color-gold)", color: "#0E1D33" }}>
+        <button type="submit" disabled={loadingPassword} className="flex items-center justify-center gap-2 px-5 rounded-xl text-sm font-semibold hover:opacity-90 disabled:opacity-60 w-full sm:w-auto" style={{ background: "var(--color-gold)", color: "#0E1D33", minHeight: 44 }}>
           {loadingPassword ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
           {loadingPassword ? "Se salvează..." : "Schimbă parola"}
         </button>

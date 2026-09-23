@@ -439,20 +439,23 @@ export default function BlogPostForm({ initialData, mode }: BlogPostFormProps) {
       </div>
 
       {/* ── Actions ───────────────────────────────────────────────────────── */}
-      <div className="flex items-center justify-between pt-2 border-t" style={{ borderColor: "var(--color-border)" }}>
+      <div
+        className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:static flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 pt-3 pb-3 md:pb-0 border-t"
+        style={{ borderColor: "var(--color-border)", background: "#fff" }}
+      >
         <button
           type="button"
           onClick={() => router.back()}
-          className="px-5 py-2.5 rounded-xl text-sm font-medium transition-all"
-          style={{ color: "var(--color-text-secondary)", border: "1px solid var(--color-border)" }}
+          className="flex items-center justify-center px-5 rounded-xl text-sm font-medium transition-all w-full sm:w-auto"
+          style={{ color: "var(--color-text-secondary)", border: "1px solid var(--color-border)", minHeight: 44 }}
         >
           Anulează
         </button>
         <button
           type="submit"
           disabled={saving}
-          className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all hover:opacity-90 disabled:opacity-60"
-          style={{ background: "var(--color-gold)", color: "#0E1D33" }}
+          className="flex items-center justify-center gap-2 px-6 rounded-xl text-sm font-bold transition-all hover:opacity-90 disabled:opacity-60 w-full sm:w-auto"
+          style={{ background: "var(--color-gold)", color: "#0E1D33", minHeight: 44 }}
         >
           {saving && <Loader2 size={15} className="animate-spin" />}
           {saving ? "Se salvează..." : mode === "create" ? "Publică articolul" : "Salvează modificările"}

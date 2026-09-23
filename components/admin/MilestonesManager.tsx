@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Loader2, Check, Trash2, GripVertical, Lightbulb } from "lucide-react";
+import { Plus, Loader2, Check, Trash2, Lightbulb } from "lucide-react";
 import { LIGHT_INPUT_CLASS, LIGHT_INPUT_STYLE } from "@/components/dashboard/form-styles";
 
 type Milestone = {
@@ -75,21 +75,26 @@ export default function MilestonesManager({ projectId, initialMilestones }: { pr
             className="flex items-start gap-3 p-4 rounded-xl"
             style={{ background: "#fff", border: `1px solid ${ms.completed ? "rgba(16,185,129,0.3)" : "var(--color-border-warm)"}` }}
           >
-            <GripVertical size={16} className="mt-0.5 cursor-grab flex-shrink-0" style={{ color: "var(--color-text-muted)" }} />
             <button
               onClick={() => toggleComplete(ms.id, ms.completed)}
               disabled={loading === ms.id}
-              className="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition-all"
-              style={{
-                borderColor: ms.completed ? "#10B981" : "var(--color-border)",
-                background: ms.completed ? "#10B981" : "transparent",
-              }}
+              aria-label={ms.completed ? "Marchează ca neterminat" : "Marchează ca finalizat"}
+              className="flex items-center justify-center flex-shrink-0"
+              style={{ width: 44, height: 44, marginTop: -12, marginLeft: -12 }}
             >
-              {loading === ms.id ? (
-                <Loader2 size={10} className="animate-spin text-white" />
-              ) : ms.completed ? (
-                <Check size={10} className="text-white" />
-              ) : null}
+              <span
+                className="w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all"
+                style={{
+                  borderColor: ms.completed ? "#10B981" : "var(--color-border)",
+                  background: ms.completed ? "#10B981" : "transparent",
+                }}
+              >
+                {loading === ms.id ? (
+                  <Loader2 size={10} className="animate-spin text-white" />
+                ) : ms.completed ? (
+                  <Check size={10} className="text-white" />
+                ) : null}
+              </span>
             </button>
             <div className="flex-1 min-w-0">
               <p
@@ -108,8 +113,9 @@ export default function MilestonesManager({ projectId, initialMilestones }: { pr
             <button
               onClick={() => deleteMilestone(ms.id)}
               disabled={loading === `del-${ms.id}`}
-              className="transition-colors flex-shrink-0 hover:text-red-500"
-              style={{ color: "var(--color-text-secondary)" }}
+              aria-label="Șterge etapa"
+              className="flex items-center justify-center transition-colors flex-shrink-0 hover:text-red-500"
+              style={{ width: 44, height: 44, marginTop: -12, marginRight: -12, color: "var(--color-text-secondary)" }}
             >
               {loading === `del-${ms.id}` ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
             </button>
@@ -133,23 +139,27 @@ export default function MilestonesManager({ projectId, initialMilestones }: { pr
             className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE} placeholder="Descriere (opțional)"
             value={newForm.description} onChange={(e) => setNewForm((f) => ({ ...f, description: e.target.value }))}
           />
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
             <span className="text-xs whitespace-nowrap" style={{ color: "var(--color-text-secondary)" }}>Termen:</span>
             <input
               type="date" className={LIGHT_INPUT_CLASS} style={LIGHT_INPUT_STYLE}
               value={newForm.dueDate} onChange={(e) => setNewForm((f) => ({ ...f, dueDate: e.target.value }))}
             />
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2">
             <button
               type="submit" disabled={loading === "add"}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold"
-              style={{ background: "var(--color-gold)", color: "#0E1D33" }}
+              className="flex items-center justify-center gap-1.5 px-4 rounded-xl text-sm font-semibold w-full sm:w-auto"
+              style={{ background: "var(--color-gold)", color: "#0E1D33", minHeight: 44 }}
             >
               {loading === "add" ? <Loader2 size={13} className="animate-spin" /> : <Plus size={13} />}
               Adaugă
             </button>
-            <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 rounded-xl text-sm font-semibold transition-colors hover:opacity-80" style={{ color: "var(--color-text-secondary)" }}>
+            <button
+              type="button" onClick={() => setShowForm(false)}
+              className="flex items-center justify-center px-4 rounded-xl text-sm font-semibold transition-colors hover:opacity-80 w-full sm:w-auto"
+              style={{ color: "var(--color-text-secondary)", minHeight: 44 }}
+            >
               Anulează
             </button>
           </div>
@@ -157,8 +167,8 @@ export default function MilestonesManager({ projectId, initialMilestones }: { pr
       ) : (
         <button
           onClick={() => setShowForm(true)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold w-full justify-center transition-all hover:opacity-80"
-          style={{ background: "rgba(212,168,67,0.1)", color: "var(--color-gold)", border: "1px dashed rgba(212,168,67,0.4)" }}
+          className="flex items-center gap-2 px-4 rounded-xl text-sm font-semibold w-full justify-center transition-all hover:opacity-80"
+          style={{ background: "rgba(212,168,67,0.1)", color: "var(--color-gold)", border: "1px dashed rgba(212,168,67,0.4)", minHeight: 44 }}
         >
           <Plus size={15} />
           Adaugă milestone

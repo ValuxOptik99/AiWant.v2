@@ -123,14 +123,19 @@ export default function NewProjectForm({ clients }: { clients: Client[] }) {
 
       {error && <p className="text-sm" style={{ color: "#EF4444" }}>{error}</p>}
 
-      <button
-        type="submit" disabled={loading}
-        className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:opacity-90 disabled:opacity-60"
-        style={{ background: "var(--color-gold)", color: "#0E1D33" }}
+      <div
+        className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] md:static border-t md:border-t-0 pt-3 md:pt-0 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 z-10"
+        style={{ background: "#fff", borderColor: "var(--color-border)" }}
       >
-        {loading ? <Loader2 size={15} className="animate-spin" /> : <Plus size={15} />}
-        {loading ? "Se creează..." : "Creează proiect"}
-      </button>
+        <button
+          type="submit" disabled={loading}
+          className="flex items-center justify-center gap-2 px-5 rounded-xl text-sm font-semibold transition-all hover:opacity-90 disabled:opacity-60 w-full md:w-auto"
+          style={{ background: "var(--color-gold)", color: "#0E1D33", minHeight: 44 }}
+        >
+          {loading ? <Loader2 size={15} className="animate-spin" /> : <Plus size={15} />}
+          {loading ? "Se creează..." : "Creează proiect"}
+        </button>
+      </div>
     </form>
   );
 }
