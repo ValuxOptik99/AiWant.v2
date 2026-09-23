@@ -49,7 +49,7 @@ export default function ForgotPasswordPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <input
                 type="email" placeholder="Email *" value={email} onChange={(e) => setEmail(e.target.value)} required
-                className="w-full px-4 py-3 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#D4A843] placeholder:text-[#8A9BB5]"
+                className="w-full px-4 py-3 rounded-xl text-base md:text-sm outline-none focus:ring-2 focus:ring-[#D4A843] placeholder:text-[#8A9BB5]"
                 style={{ background: "rgba(255,255,255,0.05)", border: "1px solid var(--color-border-dark)", color: "var(--color-text-on-dark)" }}
               />
               <button type="submit" disabled={loading} className="w-full py-3.5 rounded-xl font-semibold text-white flex items-center justify-center gap-2 transition-all duration-200 hover:opacity-90 disabled:opacity-60" style={{ background: "var(--color-gold)" }}>

@@ -88,7 +88,7 @@ function RegisterForm() {
     setSuccess(true);
   };
 
-  const inputBase = "w-full px-4 py-3 rounded-xl text-sm outline-none transition-all duration-200 focus:ring-2 focus:ring-[#D4A843] placeholder:text-[#8A9BB5]";
+  const inputBase = "w-full px-4 py-3 rounded-xl text-base md:text-sm outline-none transition-all duration-200 focus:ring-2 focus:ring-[#D4A843] placeholder:text-[#8A9BB5]";
   const inputStyle = { background: "rgba(255,255,255,0.05)", border: "1px solid var(--color-border-dark)", color: "var(--color-text-on-dark)" };
 
   const passwordStrength = (pwd: string) => {

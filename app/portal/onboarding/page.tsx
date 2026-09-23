@@ -218,7 +218,7 @@ function Input({ label, value, onChange, placeholder, helper, required, type = "
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full px-3.5 py-2.5 rounded-xl text-sm outline-none transition-all"
+        className="w-full px-3.5 py-2.5 rounded-xl text-base md:text-sm outline-none transition-all"
         style={{
           border: "1.5px solid var(--color-border)",
           background: "#fff",
@@ -246,7 +246,7 @@ function Textarea({ label, value, onChange, placeholder, rows = 3, required }: {
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         rows={rows}
-        className="w-full px-3.5 py-2.5 rounded-xl text-sm outline-none transition-all resize-none"
+        className="w-full px-3.5 py-2.5 rounded-xl text-base md:text-sm outline-none transition-all resize-none"
         style={{
           border: "1.5px solid var(--color-border)",
           background: "#fff",
@@ -271,7 +271,7 @@ function Select({ label, value, onChange, options, required, placeholder }: {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3.5 py-2.5 rounded-xl text-sm outline-none transition-all appearance-none"
+        className="w-full px-3.5 py-2.5 rounded-xl text-base md:text-sm outline-none transition-all appearance-none"
         style={{
           border: "1.5px solid var(--color-border)",
           background: "#fff",
@@ -526,7 +526,7 @@ function Step1Form({ data, setData, errors }: { data: Step1; setData: (d: Step1)
           <select
             value={data.companyCounty}
             onChange={(e) => set("companyCounty")(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl text-sm outline-none appearance-none"
+            className="w-full px-3.5 py-2.5 rounded-xl text-base md:text-sm outline-none appearance-none"
             style={{ border: "1.5px solid var(--color-border)", background: "#fff", color: data.companyCounty ? "var(--color-text-primary)" : "var(--color-text-secondary)" }}
             onFocus={(e) => (e.target.style.borderColor = "var(--color-gold)")}
             onBlur={(e) => (e.target.style.borderColor = "var(--color-border)")}
@@ -545,7 +545,7 @@ function Step1Form({ data, setData, errors }: { data: Step1; setData: (d: Step1)
         <select
           value={data.industryDomain}
           onChange={(e) => set("industryDomain")(e.target.value)}
-          className="w-full px-3.5 py-2.5 rounded-xl text-sm outline-none appearance-none"
+          className="w-full px-3.5 py-2.5 rounded-xl text-base md:text-sm outline-none appearance-none"
           style={{
             border: `1.5px solid ${errors.industryDomain ? "#EF4444" : "var(--color-border)"}`,
             background: "#fff",

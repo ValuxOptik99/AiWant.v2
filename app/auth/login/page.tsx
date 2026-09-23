@@ -38,7 +38,7 @@ export default function LoginPage() {
   };
 
   const inputBase =
-    "w-full px-4 py-3 rounded-xl text-sm outline-none transition-all duration-200 focus:ring-2 focus:ring-[#D4A843] placeholder:text-[#8A9BB5]";
+    "w-full px-4 py-3 rounded-xl text-base md:text-sm outline-none transition-all duration-200 focus:ring-2 focus:ring-[#D4A843] placeholder:text-[#8A9BB5]";
 
   return (
     <div

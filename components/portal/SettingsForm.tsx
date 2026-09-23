@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Loader2, CheckCircle, AlertCircle } from "lucide-react";
+import { LIGHT_INPUT_CLASS, LIGHT_INPUT_STYLE } from "@/components/dashboard/form-styles";
 
 type User = { id: string; name: string; email: string; company?: string | null; phone?: string | null };
 
@@ -33,8 +34,8 @@ export default function SettingsForm({ user }: { user: User }) {
     return () => window.removeEventListener("beforeunload", handler);
   }, [isDirty]);
 
-  const inputBase = "w-full px-4 py-3 rounded-xl text-sm outline-none transition-all duration-200 focus:ring-2 focus:ring-[#D4A843]";
-  const inputStyle = { background: "var(--color-surface-warm)", border: "1px solid var(--color-border)", color: "var(--color-text-primary)" };
+  const inputBase = LIGHT_INPUT_CLASS;
+  const inputStyle = LIGHT_INPUT_STYLE;
 
   const saveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -71,7 +72,7 @@ export default function SettingsForm({ user }: { user: User }) {
   return (
     <div className="space-y-6">
       {/* Profile */}
-      <form onSubmit={saveProfile} className="rounded-xl p-6 space-y-4" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+      <form onSubmit={saveProfile} className="rounded-xl p-4 sm:p-6 space-y-4" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
         <h2 className="font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Profil</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -94,8 +95,8 @@ export default function SettingsForm({ user }: { user: User }) {
         {profileStatus === "err" && profileError && (
           <p className="text-sm px-4 py-2 rounded-lg" style={{ background: "rgba(239,68,68,0.1)", color: "#EF4444" }}>{profileError}</p>
         )}
-        <div className="flex items-center gap-3">
-          <button type="submit" disabled={profileStatus === "loading" || !isDirty} className="px-6 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2 transition-all hover:opacity-90 disabled:opacity-60" style={{ background: "var(--color-gold)" }}>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <button type="submit" disabled={profileStatus === "loading" || !isDirty} className="w-full sm:w-auto px-6 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all hover:opacity-90 disabled:opacity-60" style={{ background: "var(--color-gold)", minHeight: 44 }}>
             {profileStatus === "loading" && <Loader2 size={14} className="animate-spin" />}
             Salvează modificările
           </button>
@@ -104,14 +105,14 @@ export default function SettingsForm({ user }: { user: User }) {
       </form>
 
       {/* Password */}
-      <form onSubmit={changePassword} className="rounded-xl p-6 space-y-4" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+      <form onSubmit={changePassword} className="rounded-xl p-4 sm:p-6 space-y-4" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
         <h2 className="font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Schimbă parola</h2>
         <input type="password" placeholder="Parola actuală" value={passwords.current} onChange={(e) => setPasswords((p) => ({ ...p, current: e.target.value }))} className={inputBase} style={inputStyle} />
         <input type="password" placeholder="Parola nouă (min. 8 caractere)" value={passwords.next} onChange={(e) => setPasswords((p) => ({ ...p, next: e.target.value }))} className={inputBase} style={inputStyle} />
         <input type="password" placeholder="Confirmă parola nouă" value={passwords.confirm} onChange={(e) => setPasswords((p) => ({ ...p, confirm: e.target.value }))} className={inputBase} style={inputStyle} />
         {passError && <p className="text-sm px-4 py-2 rounded-lg" style={{ background: "rgba(239,68,68,0.1)", color: "#EF4444" }}>{passError}</p>}
-        <div className="flex items-center gap-3">
-          <button type="submit" disabled={passStatus === "loading"} className="px-6 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2 transition-all hover:opacity-90 disabled:opacity-60" style={{ background: "var(--color-gold)" }}>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          <button type="submit" disabled={passStatus === "loading"} className="w-full sm:w-auto px-6 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all hover:opacity-90 disabled:opacity-60" style={{ background: "var(--color-gold)", minHeight: 44 }}>
             {passStatus === "loading" && <Loader2 size={14} className="animate-spin" />}
             Schimbă parola
           </button>
