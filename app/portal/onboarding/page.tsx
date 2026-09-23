@@ -1173,8 +1173,26 @@ export default function OnboardingPage() {
         </div>
 
         {/* Progress percentage */}
-        <div className="flex items-center justify-end mb-1.5 px-2">
-          <span className="text-xs font-semibold" style={{ color: "var(--color-gold)" }}>{progressPct}% complet</span>
+        <div className="flex items-center justify-between mb-1.5 px-2 gap-2">
+          {step < 4 && (
+            <div className="flex items-center gap-2 md:hidden">
+              <AnimatePresence>
+                {autoSaved && (
+                  <motion.span
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="text-xs"
+                    style={{ color: "#10B981" }}
+                  >
+                    Salvat automat ✓
+                  </motion.span>
+                )}
+              </AnimatePresence>
+              <span className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Pasul {step + 1} din 5</span>
+            </div>
+          )}
+          <span className="text-xs font-semibold ml-auto" style={{ color: "var(--color-gold)" }}>{progressPct}% complet</span>
         </div>
         <div className="h-[3px] w-full rounded-full overflow-hidden mb-6" style={{ background: "var(--color-border)" }}>
           <motion.div
@@ -1226,7 +1244,7 @@ export default function OnboardingPage() {
         {/* Step Card */}
         <div className="rounded-2xl overflow-hidden mb-6" style={{ background: "#fff", boxShadow: "0 4px 24px rgba(0,0,0,0.08)", border: "1px solid var(--color-border-warm)" }}>
           {/* Step header */}
-          <div className="px-6 pt-6 pb-4 border-b" style={{ borderColor: "var(--color-border)" }}>
+          <div className="px-4 sm:px-6 pt-6 pb-4 border-b" style={{ borderColor: "var(--color-border)" }}>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "rgba(212,168,67,0.1)" }}>
                 <StepIcon size={20} style={{ color: "var(--color-gold)" }} />
@@ -1261,7 +1279,7 @@ export default function OnboardingPage() {
           </div>
 
           {/* Step content with animation */}
-          <div className="p-6 overflow-hidden">
+          <div className="p-4 sm:p-6 overflow-hidden">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={step}
@@ -1291,9 +1309,9 @@ export default function OnboardingPage() {
           </div>
         </div>
 
-        {/* Bottom navigation */}
+        {/* Bottom navigation — desktop: unchanged three-part row */}
         {step < 4 && (
-          <div className="flex items-center justify-between">
+          <div className="hidden md:flex items-center justify-between">
             <button
               type="button"
               onClick={goBack}
@@ -1331,6 +1349,44 @@ export default function OnboardingPage() {
               whileTap={{ scale: 0.98 }}
               className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold"
               style={{ background: "var(--color-gold)", color: "#fff" }}
+            >
+              Continuă <ChevronRight size={18} />
+            </motion.button>
+          </div>
+        )}
+
+        {/* Bottom navigation — mobile: sticky bar, Inapoi compact + Continua takes the rest */}
+        {step < 4 && (
+          <div
+            className="md:hidden sticky bottom-0 z-30 flex items-center gap-3 px-4 py-3 -mx-4"
+            style={{
+              background: "#fff",
+              borderTop: "1px solid var(--color-border)",
+              paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))",
+            }}
+          >
+            <button
+              type="button"
+              onClick={goBack}
+              disabled={step === 0}
+              aria-label="Înapoi"
+              className="flex-shrink-0 flex items-center justify-center rounded-xl"
+              style={{
+                width: 44,
+                height: 44,
+                color: step === 0 ? "var(--color-border)" : "var(--color-text-secondary)",
+                cursor: step === 0 ? "not-allowed" : "pointer",
+              }}
+            >
+              <ChevronLeft size={20} />
+            </button>
+
+            <motion.button
+              type="button"
+              onClick={goForward}
+              whileTap={{ scale: 0.98 }}
+              className="flex-1 flex items-center justify-center gap-2 rounded-xl text-sm font-bold"
+              style={{ background: "var(--color-gold)", color: "#fff", minHeight: 44 }}
             >
               Continuă <ChevronRight size={18} />
             </motion.button>
