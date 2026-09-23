@@ -14,8 +14,8 @@ export default async function SettingsPage() {
   if (!user) redirect("/auth/login");
 
   return (
-    <div className="max-w-2xl space-y-6">
-      <h1 className="text-2xl font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Setări cont</h1>
+    <div className="max-w-2xl space-y-6 md:space-y-8">
+      <h1 className="text-xl md:text-2xl font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Setări cont</h1>
       <SettingsForm user={user} />
     </div>
   );

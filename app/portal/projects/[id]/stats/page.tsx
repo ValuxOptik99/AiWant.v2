@@ -1,8 +1,8 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect, notFound } from "next/navigation";
-import Link from "next/link";
 import UptimeStats from "@/components/portal/UptimeStats";
+import ProjectBreadcrumb from "@/components/dashboard/ProjectBreadcrumb";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -33,16 +33,18 @@ export default async function ProjectStatsPage({ params }: Props) {
   const lastCheck = uptimeChecks[0] ?? null;
 
   return (
-    <div className="max-w-4xl space-y-6">
-      <div className="flex items-center gap-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
-        <Link href="/portal/projects" className="hover:underline" style={{ color: "var(--color-gold)" }}>Proiecte</Link>
-        <span>/</span>
-        <Link href={`/portal/projects/${id}`} className="hover:underline" style={{ color: "var(--color-gold)" }}>{project.name}</Link>
-        <span>/</span>
-        <span>Statistici</span>
-      </div>
+    <div className="max-w-4xl space-y-6 md:space-y-8">
+      <ProjectBreadcrumb
+        backHref={`/portal/projects/${id}`}
+        backLabel={project.name}
+        trail={[
+          { label: "Proiecte", href: "/portal/projects" },
+          { label: project.name, href: `/portal/projects/${id}` },
+          { label: "Statistici" },
+        ]}
+      />
 
-      <h1 className="text-2xl font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Statistici</h1>
+      <h1 className="text-xl md:text-2xl font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Statistici</h1>
 
       {/* Uptime section */}
       <UptimeStats

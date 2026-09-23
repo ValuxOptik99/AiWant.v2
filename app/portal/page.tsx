@@ -49,10 +49,10 @@ export default async function PortalDashboard() {
   const today = new Date().toLocaleDateString("ro-RO", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
 
   return (
-    <div className="space-y-8 max-w-5xl">
+    <div className="space-y-6 md:space-y-8 max-w-5xl">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold mb-1" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>
+        <h1 className="text-xl md:text-2xl font-bold mb-1" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>
           Bună, {session.user.name?.split(" ")[0]}!
         </h1>
         <p className="text-sm capitalize" style={{ color: "var(--color-text-secondary)" }}>{today}</p>
@@ -81,7 +81,7 @@ export default async function PortalDashboard() {
         ].map((stat) => {
           const Icon = stat.icon;
           return (
-            <div key={stat.label} className="rounded-xl p-5" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+            <div key={stat.label} className="rounded-xl p-4 sm:p-5" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-medium" style={{ color: "var(--color-text-secondary)" }}>{stat.label}</span>
                 <Icon size={16} style={{ color: stat.color }} />
@@ -95,7 +95,7 @@ export default async function PortalDashboard() {
 
       {/* Profile strength */}
       {profileStrengthPct < 100 && (
-        <div className="rounded-xl p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+        <div className="rounded-xl p-4 sm:p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
           <div className="flex items-center justify-between mb-3">
             <h2 className="font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Puterea profilului tău</h2>
             <span className="text-lg font-bold" style={{ color: "var(--color-gold)", fontFamily: "var(--font-display)" }}>{profileStrengthPct}%</span>
@@ -132,7 +132,7 @@ export default async function PortalDashboard() {
 
       {/* Unread notifications */}
       {notifications.length > 0 && (
-        <div className="rounded-xl p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+        <div className="rounded-xl p-4 sm:p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Notificări recente</h2>
             <Link href="/portal/notifications" className="text-xs font-medium flex items-center gap-1 hover:underline" style={{ color: "var(--color-gold)" }}>
@@ -154,7 +154,7 @@ export default async function PortalDashboard() {
       )}
 
       {/* Projects overview */}
-      <div className="rounded-xl p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+      <div className="rounded-xl p-4 sm:p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Proiectele mele</h2>
           <Link href="/portal/projects" className="text-xs font-medium flex items-center gap-1 hover:underline" style={{ color: "var(--color-gold)" }}>
@@ -172,14 +172,14 @@ export default async function PortalDashboard() {
               <Link
                 key={p.id}
                 href={`/portal/projects/${p.id}`}
-                className="flex items-center justify-between p-4 rounded-xl transition-colors duration-150 group"
+                className="flex items-center justify-between gap-3 p-4 rounded-xl transition-colors duration-150 group"
                 style={{ background: "var(--color-surface-warm)", border: "1px solid var(--color-border)" }}
               >
-                <div>
-                  <p className="font-medium text-sm group-hover:underline" style={{ color: "var(--color-text-primary)" }}>{p.name}</p>
-                  {p.domain && <p className="text-xs" style={{ color: "var(--color-text-secondary)" }}>{p.domain}</p>}
+                <div className="min-w-0">
+                  <p className="font-medium text-sm group-hover:underline truncate" style={{ color: "var(--color-text-primary)" }}>{p.name}</p>
+                  {p.domain && <p className="text-xs truncate" style={{ color: "var(--color-text-secondary)" }}>{p.domain}</p>}
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: PROJECT_STATUS_COLOR[p.status] + "20", color: PROJECT_STATUS_COLOR[p.status] }}>
+                <span className="flex-shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: PROJECT_STATUS_COLOR[p.status] + "20", color: PROJECT_STATUS_COLOR[p.status] }}>
                   {PROJECT_STATUS_LABEL[p.status]}
                 </span>
               </Link>

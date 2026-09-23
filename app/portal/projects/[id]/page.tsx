@@ -6,6 +6,7 @@ import { ExternalLink, FileText, BarChart2, MessageSquare, CheckCircle, Circle, 
 import { PROJECT_STATUS_LABEL, PROJECT_STATUS_COLOR, formatDate } from "@/lib/portal-utils";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import { buildWhatsAppUrl } from "@/lib/utils";
+import ProjectBreadcrumb from "@/components/dashboard/ProjectBreadcrumb";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -69,19 +70,19 @@ export default async function ProjectDetailPage({ params }: Props) {
   }
 
   return (
-    <div className="max-w-4xl space-y-6">
+    <div className="max-w-4xl space-y-6 md:space-y-8">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
-        <Link href="/portal/projects" className="hover:underline" style={{ color: "var(--color-gold)" }}>Proiecte</Link>
-        <span>/</span>
-        <span>{project.name}</span>
-      </div>
+      <ProjectBreadcrumb
+        backHref="/portal/projects"
+        backLabel="Proiecte"
+        trail={[{ label: "Proiecte", href: "/portal/projects" }, { label: project.name }]}
+      />
 
       {/* Header */}
-      <div className="rounded-xl p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+      <div className="rounded-xl p-4 sm:p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
         <div className="flex items-start justify-between gap-4 flex-wrap">
-          <div>
-            <h1 className="text-2xl font-bold mb-1" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>{project.name}</h1>
+          <div className="min-w-0">
+            <h1 className="text-xl md:text-2xl font-bold mb-1" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>{project.name}</h1>
             {project.domain && (
               <a href={`https://${project.domain}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm hover:underline" style={{ color: "var(--color-navy)" }}>
                 {project.domain} <ExternalLink size={12} />
@@ -119,7 +120,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       {/* Contract end-date warning */}
       {contractStrip && (
-        <div className="rounded-xl p-5 flex items-start gap-3" style={{ background: contractStrip.background, border: `1px solid ${contractStrip.border}` }}>
+        <div className="rounded-xl p-4 sm:p-5 flex items-start gap-3" style={{ background: contractStrip.background, border: `1px solid ${contractStrip.border}` }}>
           <AlertTriangle size={18} className="flex-shrink-0 mt-0.5" style={{ color: contractStrip.textColor }} />
           <div className="flex-1">
             <p className="text-sm font-medium" style={{ color: contractStrip.textColor }}>{contractStrip.message}</p>
@@ -160,7 +161,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       {/* Milestones */}
       {showMilestonesSection && (
-        <div className="rounded-xl p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+        <div className="rounded-xl p-4 sm:p-6" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
           <div className="flex items-center justify-between mb-2">
             <h2 className="font-bold" style={{ color: "var(--color-text-primary)", fontFamily: "var(--font-display)" }}>Progres proiect</h2>
             <span className="text-sm font-bold" style={{ color: "var(--color-gold)" }}>{progress}%</span>
@@ -180,7 +181,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   <div
                     key={m.id}
                     className="flex items-start gap-3 rounded-lg"
-                    style={isNext ? { borderLeft: "3px solid var(--color-gold)", background: "rgba(212,168,67,0.06)", padding: "0.5rem 0.75rem", marginLeft: "-0.75rem" } : undefined}
+                    style={isNext ? { borderLeft: "3px solid var(--color-gold)", background: "rgba(212,168,67,0.06)", padding: "0.5rem 0.75rem" } : undefined}
                   >
                     {m.completed ? (
                       <CheckCircle size={18} className="flex-shrink-0 mt-0.5" style={{ color: "#10B981" }} />
@@ -189,8 +190,8 @@ export default async function ProjectDetailPage({ params }: Props) {
                     ) : (
                       <Circle size={18} className="flex-shrink-0 mt-0.5" style={{ color: "var(--color-text-muted)" }} />
                     )}
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
                         <p className="text-sm font-medium" style={{ color: m.completed ? "var(--color-text-secondary)" : "var(--color-text-primary)", textDecoration: m.completed ? "line-through" : "none" }}>
                           {m.title}
                         </p>
@@ -199,12 +200,15 @@ export default async function ProjectDetailPage({ params }: Props) {
                             Urmează
                           </span>
                         )}
+                        {m.completed && m.completedAt && (
+                          <span className="sm:hidden text-xs flex-shrink-0" style={{ color: "#10B981" }}>{formatDate(m.completedAt)}</span>
+                        )}
                       </div>
                       {m.description && <p className="text-xs mt-0.5" style={{ color: "var(--color-text-secondary)" }}>{m.description}</p>}
                       {m.dueDate && !m.completed && <p className="text-xs mt-0.5" style={{ color: "var(--color-text-muted)" }}>Termen: {formatDate(m.dueDate)}</p>}
                     </div>
                     {m.completed && m.completedAt && (
-                      <span className="text-xs flex-shrink-0" style={{ color: "#10B981" }}>{formatDate(m.completedAt)}</span>
+                      <span className="hidden sm:block text-xs flex-shrink-0" style={{ color: "#10B981" }}>{formatDate(m.completedAt)}</span>
                     )}
                   </div>
                 );

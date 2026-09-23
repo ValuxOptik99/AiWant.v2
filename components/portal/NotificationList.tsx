@@ -30,13 +30,13 @@ export default function NotificationList({ notifications }: { notifications: Not
   return (
     <div className="space-y-4">
       {unread > 0 && (
-        <button onClick={markAllRead} disabled={loading} className="text-sm font-medium px-4 py-2 rounded-lg transition-colors duration-150" style={{ background: "rgba(212,168,67,0.1)", color: "var(--color-gold)" }}>
+        <button onClick={markAllRead} disabled={loading} className="w-full sm:w-auto text-sm font-medium px-4 rounded-lg transition-colors duration-150" style={{ background: "rgba(212,168,67,0.1)", color: "var(--color-gold)", minHeight: 44 }}>
           Marchează toate ca citite ({unread})
         </button>
       )}
 
       {items.length === 0 ? (
-        <div className="rounded-xl p-12 text-center" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
+        <div className="rounded-xl p-8 sm:p-12 text-center" style={{ background: "#fff", border: "1px solid var(--color-border-warm)" }}>
           <BellOff size={32} className="mx-auto mb-3" style={{ color: "var(--color-text-muted)" }} />
           <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>Nu ai notificări.</p>
         </div>
@@ -45,7 +45,7 @@ export default function NotificationList({ notifications }: { notifications: Not
           {items.map((n) => (
             <div
               key={n.id}
-              className="flex items-start gap-4 p-5 rounded-xl cursor-pointer transition-colors duration-150"
+              className="flex items-start gap-4 p-4 sm:p-5 rounded-xl cursor-pointer transition-colors duration-150"
               style={{ background: n.read ? "#fff" : "rgba(212,168,67,0.05)", border: `1px solid ${n.read ? "var(--color-border-warm)" : "rgba(212,168,67,0.2)"}` }}
               onClick={() => { if (!n.read) markRead(n.id); if (n.link) router.push(n.link); }}
             >
