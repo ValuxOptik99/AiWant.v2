@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/constants";
 import { SERVICES_DATA } from "@/lib/services-data";
 import { getAllLocalPages } from "@/lib/local-seo-data";
+import { LEGAL_LAST_MODIFIED_DATE } from "@/lib/legal";
 
 export const revalidate = 3600;
 
@@ -17,6 +18,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/blog`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/configurator`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/orase`, lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
+    // Pagini legale (EN) pentru aplicația OAuth „UpScale Network” — Google le verifică la review.
+    { url: `${SITE_URL}/privacy`, lastModified: LEGAL_LAST_MODIFIED_DATE, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/terms`, lastModified: LEGAL_LAST_MODIFIED_DATE, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   // Pagini cu intenție comercială (preț / comparație) — trafic cu conversie

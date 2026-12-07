@@ -19,6 +19,8 @@ const FOOTER_SERVICE_LINKS = SERVICE_LINKS.map((service) => ({
 }));
 
 const LEGAL_LINKS = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
   { label: "Termeni și condiții", href: "#" },
   { label: "Politica de confidențialitate", href: "#" },
   { label: "ANPC", href: "https://anpc.ro", external: true },
